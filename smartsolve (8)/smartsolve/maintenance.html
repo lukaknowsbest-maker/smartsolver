@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SmartSolve — Down for Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Manrope',sans-serif;background:#0d0d0d;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;}
+.wrap{max-width:520px;}
+.logo{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:48px;opacity:.6;}
+.icon{font-size:4rem;margin-bottom:24px;display:block;}
+h1{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:700;margin-bottom:14px;line-height:1.2;}
+p{font-size:.9rem;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:28px;}
+.message-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 20px;font-size:.85rem;color:rgba(255,255,255,.7);margin-bottom:28px;display:none;}
+.contact{font-size:.83rem;color:rgba(255,255,255,.35);}
+.contact a{color:rgba(255,255,255,.6);}
+.live-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,.15);color:#f87171;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:24px;}
+.dot{width:6px;height:6px;border-radius:50%;background:#f87171;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">SmartSolve</div>
+  <span class="live-badge"><span class="dot"></span> Site Unavailable</span>
+  <div class="icon">🔧</div>
+  <h1>We'll be back shortly</h1>
+  <p>SmartSolve is currently down for scheduled maintenance or an emergency update. We're working as fast as possible to restore service.</p>
+  <div class="message-box" id="staffMessage"></div>
+  <div class="contact">Questions? Email us at <a href="mailto:support@smartsolve.uk">support@smartsolve.uk</a></div>
+</div>
+
+<script>
+// Check if shutdown is active, show staff message if any
+const sd = JSON.parse(localStorage.getItem('ss_shutdown') || 'null');
+if (sd && sd.message) {
+  const el = document.getElementById('staffMessage');
+  el.textContent = sd.message;
+  el.style.display = 'block';
+}
+
+// If site is back up, redirect
+setInterval(() => {
+  const sd2 = JSON.parse(localStorage.getItem('ss_shutdown') || 'null');
+  if (!sd2 || !sd2.active) window.location.href = 'index.html';
+}, 5000);
+</script>
+</body>
+</html>

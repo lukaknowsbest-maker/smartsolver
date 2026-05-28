@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Staff Panel — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/dashboard.css"/>
+<style>
+.staff-layout{display:flex;min-height:100vh;font-family:Outfit,sans-serif;}
+.staff-sidebar{width:220px;background:#0d0d0d;color:#fff;padding:0;display:flex;flex-direction:column;flex-shrink:0;}
+.staff-logo{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);}
+.staff-logo a{font-size:1.1rem;font-weight:700;color:#fff;text-decoration:none;}
+.staff-logo span{display:block;font-size:.7rem;color:rgba(255,255,255,.4);margin-top:2px;letter-spacing:.05em;}
+.staff-nav{flex:1;padding:12px 0;}
+.staff-nav a{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:.85rem;color:rgba(255,255,255,.7);text-decoration:none;transition:all .15s;}
+.staff-nav a:hover,.staff-nav a.active{background:rgba(255,255,255,.08);color:#fff;}
+.staff-nav .nav-sec{padding:10px 20px 4px;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.staff-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);font-size:.75rem;color:rgba(255,255,255,.4);}
+.staff-main{flex:1;background:#f5f5f5;overflow-y:auto;}
+.staff-topbar{background:#fff;border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;}
+.staff-topbar h2{font-size:1rem;font-weight:700;margin:0;}
+.staff-tag{background:#fee2e2;color:#dc2626;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.04em;}
+.staff-body{padding:28px;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.s-stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+.s-stat .label{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.s-stat .val{font-size:1.6rem;font-weight:700;color:var(--text);}
+.s-stat .sub{font-size:.75rem;color:var(--muted);margin-top:2px;}
+.s-stat.red .val{color:#dc2626;}
+.s-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px;}
+.s-card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);}
+.s-card-header h3{font-size:.95rem;font-weight:700;margin:0;}
+.s-table{width:100%;border-collapse:collapse;}
+.s-table th{background:#f9f9f9;padding:10px 16px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);}
+.s-table td{padding:13px 16px;font-size:.84rem;color:var(--text);border-bottom:1px solid var(--border);}
+.s-table tr:last-child td{border-bottom:none;}
+.s-table tr:hover td{background:#f9f9f9;}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.72rem;font-weight:600;}
+.badge-green{background:#dcfce7;color:#16a34a;}
+.badge-red{background:#fee2e2;color:#dc2626;}
+.badge-yellow{background:#fef3c7;color:#d97706;}
+.badge-grey{background:#f3f4f6;color:#6b7280;}
+.badge-blue{background:#dbeafe;color:#1c4ed8;}
+.action-btn{background:none;border:1px solid var(--border);padding:5px 12px;border-radius:6px;font-size:.75rem;font-family:inherit;cursor:pointer;transition:all .15s;margin-right:4px;}
+.action-btn:hover{background:#f3f4f6;}
+.action-btn.danger{border-color:#fca5a5;color:#dc2626;}
+.action-btn.danger:hover{background:#fee2e2;}
+.action-btn.success{border-color:#bbf7d0;color:#16a34a;}
+.action-btn.success:hover{background:#f0fdf4;}
+.search-bar{display:flex;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border);}
+.search-bar input{flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:inherit;outline:none;}
+.search-bar input:focus{border-color:#1c4ed8;}
+.filter-chips{display:flex;gap:6px;}
+.chip{background:#f3f4f6;border:none;padding:6px 13px;border-radius:20px;font-size:.78rem;font-family:inherit;cursor:pointer;color:var(--text);}
+.chip.active,.chip:hover{background:#0d0d0d;color:#fff;}
+.update-form{padding:20px;}
+.update-form label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--text);}
+.update-form input,.update-form textarea,.update-form select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:inherit;outline:none;box-sizing:border-box;margin-bottom:14px;}
+.update-form textarea{min-height:100px;resize:vertical;}
+.update-form input:focus,.update-form textarea:focus,.update-form select:focus{border-color:#1c4ed8;}
+.btn-post{background:#0d0d0d;color:#fff;border:none;padding:10px 24px;border-radius:8px;font-size:.85rem;font-family:inherit;font-weight:600;cursor:pointer;}
+.revenue-chart{height:6px;background:#e5e7eb;border-radius:100px;overflow:hidden;margin-top:8px;}
+.revenue-fill{height:100%;background:#1c4ed8;border-radius:100px;}
+.flag-reason{font-size:.75rem;color:#dc2626;margin-top:2px;}
+@media(max-width:768px){.stats-row{grid-template-columns:1fr 1fr;}.staff-sidebar{display:none;}}
+
+/* Staff dashboard improvements */
+.staff-layout { background: #f5f5f5; background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px); background-size: 22px 22px; }
+.staff-main { background: transparent; }
+.staff-body { padding: 24px 28px; }
+.staff-topbar { background: #fff; border-bottom: 1px solid #e8e8e8; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.s-stat { border-radius: 14px; transition: box-shadow .15s; }
+.s-stat:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.s-card { border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+/* Announcement banner */
+.ann-banner { background: linear-gradient(135deg, #1c4ed8 0%, #0d0d0d 100%); color: #fff; border-radius: 14px; padding: 18px 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.ann-banner .ann-icon { font-size: 1.8rem; }
+.ann-banner h3 { font-size: .95rem; font-weight: 700; margin: 0 0 4px; }
+.ann-banner p { font-size: .83rem; opacity: .8; margin: 0; }
+</style>
+<script src="js/notifications.js"></script>
+</head>
+<body>
+<div class="staff-layout">
+  <aside class="staff-sidebar">
+    <div class="staff-logo">
+      <a href="index.html">SmartSolve</a>
+      <span>STAFF PANEL</span>
+    </div>
+    <nav class="staff-nav">
+      <div class="nav-sec">OVERVIEW</div>
+      <a href="#" class="active" onclick="showSection('overview',this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard
+      </a>
+      <div class="nav-sec">USERS</div>
+      <a href="#" onclick="showSection('users',this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>All users
+      </a>
+      <a href="#" onclick="showSection('flagged',this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Flagged accounts <span id="flagCount" style="margin-left:auto;background:rgba(255,255,255,.15);border-radius:10px;padding:2px 7px;font-size:.7rem;"></span>
+      </a>
+      <div class="nav-sec">CONTENT</div>
+      <a href="#" onclick="showSection('updates',this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Update log
+      </a>
+      <a href="#" onclick="showSection('tickets',this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Support tickets
+      </a>
+      <div class="nav-sec" id="navSystemSection">SYSTEM (ADMIN ONLY)</div>
+      <a href="#" onclick="showSection('api',this)" id="navApiLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>API management
+      </a>
+      <a href="#" onclick="showSection('status',this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>System status
+      </a>
+      <div class="nav-sec" id="navAnnSection">ANNOUNCEMENTS</div>
+      <a href="#" onclick="showSection('announcements',this)" id="navAnnLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Announcements
+      </a>
+      <div class="nav-sec">ADVANCED</div>
+      <a href="#" onclick="showSection('activitylog',this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Activity log
+      </a>
+      <a href="#" onclick="showSection('shutdown',this)" id="navShutdownLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>Site control
+      </a>
+      <a href="#" onclick="showSection('advertisers',this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Advertisers
+      </a>
+    </nav>
+    <div class="staff-footer">admin@smartsolve.uk</div>
+    <div style="padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);">
+    <a href="#" onclick="toggleMinnit()" style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.65);text-decoration:none;margin-bottom:8px;">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/></svg>
+      Staff Chat
+    </a>
+    <a href="dashboard.html" style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+      View as user
+    </a>
+  </div>
+  <!-- Minnit Chat Widget -->
+  <div id="minnitPanel" style="display:none;position:fixed;bottom:0;right:0;width:360px;height:500px;z-index:9000;border-radius:16px 0 0 0;overflow:hidden;box-shadow:0 -4px 24px rgba(0,0,0,.15);">
+    <div style="background:#0d0d0d;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:.85rem;font-weight:700;">💬 Staff Chat</span>
+      <button onclick="toggleMinnit()" style="background:none;border:none;color:#fff;cursor:pointer;font-size:18px;">×</button>
+    </div>
+    <iframe id="minnitFrame" src="" width="360" height="450" frameborder="0" style="display:block;" allow="microphone; camera" title="Staff Chat"></iframe>
+  </div>
+</aside>
+
+  <div class="staff-main">
+    <div class="staff-topbar">
+      <h2 id="sectionTitle">Dashboard</h2>
+      <div style="display:flex;align-items:center;gap:10px;margin-left:auto;">
+        <button id="staffThemeBtn" onclick="staffToggleTheme()" style="padding:6px 14px;border-radius:20px;border:1px solid rgba(0,0,0,.12);background:#fff;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;">
+          <span id="staffThemeIcon">🌙</span>
+          <span id="staffThemeLabel">Dark</span>
+        </button>
+        <span class="staff-tag">STAFF ACCESS</span>
+      </div>
+    </div>
+
+    <div class="staff-body">
+
+      <!-- OVERVIEW -->
+      <div id="section-overview">
+        <div class="stats-row">
+          <div class="s-stat"><div class="label">Total users</div><div class="val" id="statUsers">0</div><div class="sub">all accounts</div></div>
+          <div class="s-stat"><div class="label">Premium</div><div class="val" id="statPremium">0</div><div class="sub"><span id="premPercent">0</span>% conversion</div></div>
+          <div class="s-stat"><div class="label">MRR</div><div class="val" id="statMRR">£0</div><div class="sub">total revenue</div></div>
+          <div class="s-stat red"><div class="label">Flagged</div><div class="val" id="statFlagged">0</div><div class="sub">need review</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+          <div class="s-card">
+            <div class="s-card-header"><h3>Recent registrations</h3><span style="font-size:.8rem;color:var(--muted);">Last 7 days</span></div>
+            <table class="s-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Joined</th><th>Status</th></tr></thead>
+              <tbody id="recentUsersBody"></tbody>
+            </table>
+          </div>
+          <div class="s-card">
+            <div class="s-card-header"><h3>Revenue</h3></div>
+            <div style="padding:20px;">
+              <div style="margin-bottom:16px;"><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px;"><span>Revenue target</span><span id="mrrTarget">£0 / £100</span></div><div class="revenue-chart"><div class="revenue-fill" id="mrrBar" style="width:0%"></div></div></div>
+              <div style="font-size:.82rem;color:var(--muted);">Payments via Stripe. <a href="#" style="color:#1c4ed8;">Open Stripe →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div id="section-users" style="display:none;">
+        <div class="s-card">
+          <div class="search-bar">
+            <input type="text" placeholder="Search by name or email..." id="userSearchInput" oninput="renderUsers()"/>
+            <div class="filter-chips">
+              <button class="chip active" data-uf="all" onclick="setUF('all',this)">All</button>
+              <button class="chip" data-uf="premium" onclick="setUF('premium',this)">Premium</button>
+              <button class="chip" data-uf="free" onclick="setUF('free',this)">Free</button>
+            </div>
+          </div>
+          <table class="s-table">
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Plan</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FLAGGED -->
+      <div id="section-flagged" style="display:none;">
+        <div class="s-card">
+          <div class="s-card-header"><h3>Flagged &amp; locked accounts</h3><span style="font-size:.8rem;color:#dc2626;" id="flaggedCount">0 flagged</span></div>
+          <table class="s-table">
+            <thead><tr><th>User</th><th>Flag reason</th><th>Flagged at</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="flaggedTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- UPDATE LOG EDITOR -->
+      <div id="section-updates" style="display:none;">
+        <div class="s-card" style="margin-bottom:20px;">
+          <div class="s-card-header"><h3>Post update</h3></div>
+          <div class="update-form">
+            <label>Version tag</label>
+            <input type="text" id="updateVersion" placeholder="e.g. v2.4.1"/>
+            <label>Category</label>
+            <select id="updateCat">
+              <option>New Feature</option><option>Improvement</option><option>Bug Fix</option><option>Platform</option><option>Security</option>
+            </select>
+            <label>Title</label>
+            <input type="text" id="updateTitle" placeholder="Update title"/>
+            <label>Description</label>
+            <textarea id="updateDesc" placeholder="Describe the changes..."></textarea>
+            <button class="btn-post" onclick="postUpdate()">Post update</button>
+          </div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-header"><h3>Existing entries</h3></div>
+          <table class="s-table">
+            <thead><tr><th>Version</th><th>Title</th><th>Category</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="updatesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TICKETS -->
+      <div id="section-tickets" style="display:none;">
+        <div class="s-card">
+          <div class="s-card-header">
+            <h3>Support tickets</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="ticketSearch" placeholder="Search tickets..." style="padding:6px 12px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:.82rem;outline:none;width:180px;" oninput="renderTickets()"/>
+              <select id="ticketStatusFilter" style="padding:6px 12px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:.82rem;outline:none;" onchange="renderTickets()">
+                <option value="">All statuses</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="closed">Closed</option>
+              </select>
+              <input type="date" id="ticketDateFilter" style="padding:6px 12px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:.82rem;outline:none;" onchange="renderTickets()"/>
+            </div>
+          </div>
+          <table class="s-table">
+            <thead><tr><th>Ref</th><th>Name</th><th>Email</th><th>Category</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="ticketsBody"></tbody>
+          </table>
+        </div>
+        <!-- Ticket detail / reply panel -->
+        <div id="ticketDetail" style="display:none;" class="s-card" style="margin-top:16px;">
+          <div class="s-card-header"><h3>Ticket details &amp; reply</h3><button onclick="document.getElementById('ticketDetail').style.display='none'" class="action-btn">Close</button></div>
+          <div style="padding:20px;">
+            <div id="ticketDetailContent"></div>
+            <div style="margin-top:16px;">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;">Reply (sent as support@smartsolve.uk)</label>
+              <textarea id="ticketReply" rows="4" placeholder="Type your reply..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:.85rem;resize:vertical;outline:none;box-sizing:border-box;"></textarea>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <button class="btn-post" onclick="sendTicketReply()">Send reply</button>
+                <select id="ticketStatusChange" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:.82rem;outline:none;">
+                  <option value="open">Open</option><option value="in_progress">In progress</option><option value="closed">Closed</option>
+                </select>
+                <button onclick="updateTicketStatus()" class="action-btn">Update status</button>
+              </div>
+              <div style="margin-top:8px;font-size:.75rem;color:var(--muted);">Note: In production, this reply would be emailed via support@smartsolve.uk. Currently stored locally.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYSTEM STATUS -->
+      <div id="section-status" style="display:none;">
+        <div class="s-card" style="margin-bottom:20px;">
+          <div class="s-card-header">
+            <h3>Site-wide alert banner</h3>
+            <span style="font-size:.8rem;color:var(--muted);">Shown to ALL logged-in users until cleared</span>
+          </div>
+          <div style="padding:20px;">
+            <div style="margin-bottom:14px;">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;">Alert type</label>
+              <select id="alertType" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:inherit;width:100%;max-width:280px;outline:none;">
+                <option value="warning">⚠️ Warning (amber)</option>
+                <option value="outage">🔴 Outage (red)</option>
+                <option value="maintenance">🔧 Maintenance (blue)</option>
+                <option value="info">ℹ️ Info (grey)</option>
+              </select>
+            </div>
+            <div style="margin-bottom:14px;">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;">Message</label>
+              <input type="text" id="alertMsg" placeholder="e.g. Sparx Maths is currently experiencing issues. We are investigating." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:inherit;outline:none;box-sizing:border-box;"/>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:16px;">
+              <button class="btn-post" onclick="publishAlert()">Publish alert</button>
+              <button onclick="clearAlert()" style="background:#fff;border:1px solid var(--border);padding:10px 20px;border-radius:8px;font-size:.85rem;font-family:inherit;cursor:pointer;">Clear active alert</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-card">
+          <div class="s-card-header"><h3>Platform status</h3><span style="font-size:.8rem;color:var(--muted);">Toggle to mark platforms as down</span></div>
+          <div style="padding:4px 0;" id="platformStatusList"></div>
+        </div>
+
+        <div class="s-card" style="margin-top:20px;">
+          <div class="s-card-header"><h3>Active alert preview</h3></div>
+          <div style="padding:20px;" id="alertPreviewArea">
+            <div style="font-size:.85rem;color:var(--muted);">No active alert.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENTS (admin only) -->
+      <div id="section-announcements" style="display:none;">
+        <div class="ann-banner">
+          <div class="ann-icon">📢</div>
+          <div>
+            <h3>Staff Announcements</h3>
+            <p>Send a message to all staff members. They'll see it in their notification panel.</p>
+          </div>
+        </div>
+        <div class="s-card" style="margin-bottom:20px;">
+          <div class="s-card-header"><h3>New announcement</h3></div>
+          <div style="padding:20px;">
+            <div style="margin-bottom:12px;">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;">Message</label>
+              <textarea id="annMessage" rows="3" placeholder="Type your announcement to all staff..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:.85rem;resize:vertical;outline:none;box-sizing:border-box;"></textarea>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;">Type</label>
+              <select id="annType" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:.82rem;outline:none;">
+                <option value="info">ℹ️ Information</option>
+                <option value="important">⚠️ Important</option>
+                <option value="urgent">🚨 Urgent</option>
+              </select>
+            </div>
+            <button class="btn-post" onclick="sendAnnouncement()">Send to all staff</button>
+          </div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-header"><h3>Previous announcements</h3></div>
+          <div id="annList" style="padding:4px 0;"></div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY LOG -->
+      <div id="section-activitylog" style="display:none;">
+        <div class="s-card">
+          <div class="s-card-header">
+            <h3>Staff Activity Log</h3>
+            <div style="display:flex;gap:8px;">
+              <select id="logFilter" style="padding:6px 12px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:.82rem;outline:none;" onchange="renderActivityLog()">
+                <option value="">All actions</option>
+                <option value="lock_account">Locks</option>
+                <option value="unlock_account">Unlocks</option>
+                <option value="promote_staff">Promotions</option>
+                <option value="give_premium">Premium grants</option>
+                <option value="post_update">Updates posted</option>
+                <option value="site_shutdown">Site control</option>
+              </select>
+              <button class="action-btn" onclick="renderActivityLog()">Refresh</button>
+            </div>
+          </div>
+          <table class="s-table">
+            <thead><tr><th>Time</th><th>Staff</th><th>Action</th><th>Target</th><th>Reason</th></tr></thead>
+            <tbody id="activityLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SITE CONTROL / SHUTDOWN -->
+      <div id="section-shutdown" style="display:none;">
+        <div class="s-card" style="margin-bottom:20px;">
+          <div class="s-card-header"><h3>Site Control</h3><span style="font-size:.8rem;color:var(--muted);">Use with caution — affects all users immediately</span></div>
+          <div style="padding:24px;">
+            <div id="shutdownStatus" style="margin-bottom:20px;padding:14px 18px;border-radius:10px;font-size:.87rem;background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;">
+              ✓ Site is currently <strong>live</strong> and accessible to all users.
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;">Shutdown message (shown to users)</label>
+              <input type="text" id="shutdownMsg" placeholder="e.g. Emergency maintenance — back shortly." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:inherit;outline:none;box-sizing:border-box;"/>
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;">Reason (internal, required)</label>
+              <input type="text" id="shutdownReason" placeholder="Reason for shutdown — staff only" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:inherit;outline:none;box-sizing:border-box;"/>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button id="shutdownBtn" onclick="toggleShutdown(true)" style="padding:11px 24px;background:#dc2626;color:#fff;border:none;border-radius:8px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.87rem;">🔴 Shut down site</button>
+              <button id="restoreBtn" onclick="toggleShutdown(false)" style="padding:11px 24px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.87rem;display:none;">✓ Restore site</button>
+            </div>
+            <div style="margin-top:12px;font-size:.78rem;color:var(--muted);">Staff and admin accounts are exempt from the shutdown redirect.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADVERTISERS -->
+      <div id="section-advertisers" style="display:none;">
+        <div class="s-card" style="margin-bottom:20px;">
+          <div class="s-card-header"><h3>Create advertiser account</h3></div>
+          <div style="padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div><label style="display:block;font-size:.8rem;font-weight:600;margin-bottom:5px;">Name</label><input type="text" id="advName" placeholder="Creator name" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:.85rem;outline:none;box-sizing:border-box;"/></div>
+            <div><label style="display:block;font-size:.8rem;font-weight:600;margin-bottom:5px;">Email</label><input type="email" id="advEmail" placeholder="their@email.com" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:.85rem;outline:none;box-sizing:border-box;"/></div>
+            <div style="grid-column:1/-1;"><button class="btn-post" onclick="createAdvertiser()">Create advertiser account</button></div>
+          </div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-header"><h3>Advertiser accounts</h3></div>
+          <table class="s-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Ref code</th><th>Signups</th><th>Link</th><th>Actions</th></tr></thead>
+            <tbody id="advertisersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- API MANAGEMENT -->
+      <div id="section-api" style="display:none;">
+        <div class="s-card">
+          <div class="s-card-header"><h3>API configuration</h3></div>
+          <div style="padding:20px;">
+            <div style="margin-bottom:20px;">
+              <div style="font-size:.82rem;font-weight:600;margin-bottom:6px;">Shared API key (Free tier)</div>
+              <div style="display:flex;gap:8px;">
+                <input type="password" value="sk-live-xxxxxxxxxxxxxxxxxxxx" id="sharedKey" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:monospace;" readonly/>
+                <button class="action-btn" onclick="toggleKey('sharedKey',this)">Reveal</button>
+                <button class="action-btn">Rotate</button>
+              </div>
+            </div>
+            <div style="margin-bottom:20px;">
+              <div style="font-size:.82rem;font-weight:600;margin-bottom:6px;">Dedicated API key (Premium tier)</div>
+              <div style="display:flex;gap:8px;">
+                <input type="password" value="sk-prem-xxxxxxxxxxxxxxxxxxxx" id="premKey" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:monospace;" readonly/>
+                <button class="action-btn" onclick="toggleKey('premKey',this)">Reveal</button>
+                <button class="action-btn">Rotate</button>
+              </div>
+            </div>
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:14px;font-size:.83rem;color:#92400e;">
+              ⚠️ Rotating an API key will disconnect all current solve sessions. Only rotate if a key has been compromised.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+if(!Auth.getUser()||(Auth.getUser().role!=="staff"&&Auth.getUser().role!=="admin")){window.location.href="dashboard.html";}
+
+// Load real users only — no demo seed
+let users = JSON.parse(localStorage.getItem('ss_users')||'[]');
+
+// Stats
+function updateStats(){
+  const prem=users.filter(u=>u.plan==='premium').length;
+  const flagged=users.filter(u=>u.flagged).length;
+  const mrr=prem*4.99;
+  document.getElementById('statUsers').textContent=users.length;
+  document.getElementById('statPremium').textContent=prem;
+  document.getElementById('premPercent').textContent=users.length?Math.round(prem/users.length*100):0;
+  document.getElementById('statMRR').textContent='£'+mrr.toFixed(2);
+  document.getElementById('statFlagged').textContent=flagged;
+  document.getElementById('flagCount').textContent=flagged;
+  const target=100; const pct=Math.min(mrr/target*100,100);
+  document.getElementById('mrrTarget').textContent='£'+mrr.toFixed(2)+' / £'+target;
+  document.getElementById('mrrBar').style.width=pct+'%';
+}
+
+// Recent users table
+function renderRecent(){
+  const recent=users.slice().sort((a,b)=>new Date(b.joined)-new Date(a.joined)).slice(0,5);
+  document.getElementById('recentUsersBody').innerHTML=recent.map(u=>`<tr>
+    <td>${u.name}</td><td style="color:var(--muted)">${u.email}</td>
+    <td><span class="badge ${u.plan==='premium'?'badge-yellow':'badge-grey'}">${u.plan}</span></td>
+    <td>${new Date(u.joined).toLocaleDateString('en-GB',{day:'2-digit',month:'short'})}</td>
+    <td><span class="badge ${u.locked?'badge-red':u.flagged?'badge-yellow':'badge-green'}">${u.locked?'Locked':u.flagged?'Flagged':'OK'}</span></td>
+  </tr>`).join('');
+}
+
+// All users
+let userFilter='all';
+function setUF(f,btn){
+  userFilter=f;
+  document.querySelectorAll('.filter-chips .chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  renderUsers();
+}
+function renderUsers(){
+  const q=document.getElementById('userSearchInput')?.value.toLowerCase()||'';
+  let rows=users.filter(u=>{
+    if(userFilter==='premium'&&u.plan!=='premium')return false;
+    if(userFilter==='free'&&u.plan!=='free')return false;
+    if(q&&!u.name.toLowerCase().includes(q)&&!u.email.toLowerCase().includes(q))return false;
+    return true;
+  });
+  document.getElementById('usersTableBody').innerHTML=rows.map(u=>`<tr>
+    <td style="font-family:monospace;font-size:.78rem;color:var(--muted)">${u.id}</td>
+    <td>${u.name}</td><td style="color:var(--muted)">${u.email}</td>
+    <td><span class="badge ${u.plan==='premium'?'badge-yellow':'badge-grey'}">${u.plan}</span></td>
+    <td>${new Date(u.joined).toLocaleDateString('en-GB')}</td>
+    <td><span class="badge ${u.locked?'badge-red':u.flagged?'badge-yellow':'badge-green'}">${u.locked?'Locked':u.flagged?'Flagged':'Active'}</span></td>
+    <td>
+      ${u.locked
+        ?`<button class="action-btn success" onclick="toggleLock('${u.id}',false)">Unlock</button>`
+        :`<button class="action-btn danger" onclick="toggleLock('${u.id}',true)">Lock</button>`}
+      ${u.flagged?`<button class="action-btn" onclick="clearFlag('${u.id}')">Clear flag</button>`:`<button class="action-btn danger" onclick="flagUser('${u.id}')">Flag</button>`}
+    </td>
+  </tr>`).join('');
+}
+
+// Flagged
+function renderFlagged(){
+  const rows=users.filter(u=>u.flagged||u.locked);
+  document.getElementById('flaggedCount').textContent=rows.length+' flagged';
+  document.getElementById('flaggedTableBody').innerHTML=rows.length?rows.map(u=>`<tr>
+    <td>${u.name}<div style="font-size:.75rem;color:var(--muted)">${u.email}</div></td>
+    <td>${u.flagReason||'Manual flag'}<div class="flag-reason"></div></td>
+    <td>${new Date(u.joined).toLocaleDateString('en-GB')}</td>
+    <td><span class="badge ${u.locked?'badge-red':'badge-yellow'}">${u.locked?'Locked':'Flagged'}</span></td>
+    <td>
+      ${u.locked
+        ?`<button class="action-btn success" onclick="toggleLock('${u.id}',false)">Unlock</button>`
+        :`<button class="action-btn danger" onclick="toggleLock('${u.id}',true)">Lock</button>`}
+      <button class="action-btn" onclick="clearFlag('${u.id}')">Clear flag</button>
+    </td>
+  </tr>`).join(''):`<tr><td colspan="5" style="padding:30px;text-align:center;color:var(--muted);">No flagged accounts.</td></tr>`;
+}
+
+function toggleLock(id,lock){
+  const u=users.find(x=>x.id===id);
+  if(!u)return;
+  u.locked=lock;
+  if(lock){u.flagged=true;u.flagReason=u.flagReason||'Manually locked by staff';}
+  save();
+}
+function flagUser(id){
+  const reason=prompt('Flag reason:','Suspicious activity');
+  if(!reason)return;
+  const u=users.find(x=>x.id===id);
+  if(!u)return;
+  u.flagged=true;u.flagReason=reason;save();
+}
+function clearFlag(id){
+  const u=users.find(x=>x.id===id);
+  if(!u)return;
+  u.flagged=false;u.locked=false;u.flagReason='';save();
+}
+function save(){
+  localStorage.setItem('ss_users',JSON.stringify(users));
+  updateStats();renderUsers();renderFlagged();renderRecent();
+}
+
+// Update log
+let updates=JSON.parse(localStorage.getItem('ss_updates')||'[]');
+function renderUpdates(){
+  document.getElementById('updatesBody').innerHTML=updates.length?updates.map((u,i)=>`<tr>
+    <td><span class="badge badge-grey">${u.version}</span></td>
+    <td>${u.title}</td>
+    <td><span class="badge badge-blue">${u.cat}</span></td>
+    <td>${new Date(u.date).toLocaleDateString('en-GB')}</td>
+    <td><button class="action-btn danger" onclick="deleteUpdate(${i})">Delete</button></td>
+  </tr>`).join(''):`<tr><td colspan="5" style="padding:20px;text-align:center;color:var(--muted);">No updates posted.</td></tr>`;
+}
+function postUpdate(){
+  const v=document.getElementById('updateVersion').value.trim();
+  const t=document.getElementById('updateTitle').value.trim();
+  const d=document.getElementById('updateDesc').value.trim();
+  const c=document.getElementById('updateCat').value;
+  if(!v||!t||!d){alert('Please fill all fields.');return;}
+  updates.unshift({version:v,title:t,desc:d,cat:c,date:new Date().toISOString()});
+  localStorage.setItem('ss_updates',JSON.stringify(updates));
+  renderUpdates();
+  document.getElementById('updateVersion').value='';
+  document.getElementById('updateTitle').value='';
+  document.getElementById('updateDesc').value='';
+}
+function deleteUpdate(i){
+  if(!confirm('Delete this update entry?'))return;
+  updates.splice(i,1);
+  localStorage.setItem('ss_updates',JSON.stringify(updates));
+  renderUpdates();
+}
+
+// Tickets
+function renderTickets(){
+  const tickets=JSON.parse(localStorage.getItem('ss_tickets')||'[]');
+  document.getElementById('ticketsBody').innerHTML=tickets.length?tickets.map(t=>`<tr>
+    <td style="font-family:monospace;font-size:.78rem">${t.id}</td>
+    <td>${t.name}</td>
+    <td>${t.cat}</td>
+    <td>${t.subject}</td>
+    <td>${new Date(t.createdAt).toLocaleDateString('en-GB')}</td>
+    <td><span class="badge ${t.status==='closed'?'badge-grey':'badge-green'}">${t.status||'open'}</span></td>
+    <td><button class="action-btn" onclick="closeTicket('${t.id}')">Close</button></td>
+  </tr>`).join(''):`<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--muted);">No tickets.</td></tr>`;
+}
+function closeTicket(id){
+  const ts=JSON.parse(localStorage.getItem('ss_tickets')||'[]');
+  const t=ts.find(x=>x.id===id);
+  if(t)t.status='closed';
+  localStorage.setItem('ss_tickets',JSON.stringify(ts));
+  renderTickets();
+}
+
+function toggleKey(id,btn){
+  const el=document.getElementById(id);
+  el.type=el.type==='password'?'text':'password';
+  btn.textContent=el.type==='password'?'Reveal':'Hide';
+}
+
+// showSection defined below
+
+updateStats();renderRecent();
+initStatusSection();
+renderActivityLog();
+initShutdownSection();
+renderAdvertisers();
+
+// ── ACTIVITY LOG ──────────────────────────────────────
+function renderActivityLog(){
+  const filter = document.getElementById('logFilter')?.value || '';
+  let logs = ActivityLog.get();
+  if(filter) logs = logs.filter(l => l.action === filter);
+  const body = document.getElementById('activityLogBody');
+  if(!body) return;
+  const actionLabels = {
+    lock_account:'🔒 Locked account',unlock_account:'🔓 Unlocked account',
+    promote_staff:'⭐ Promoted to staff',demote_staff:'↓ Removed staff',
+    give_premium:'💎 Gave premium',post_update:'📝 Posted update',
+    change_status:'📡 Changed status',site_shutdown:'🔴 Site shutdown',
+    site_restore:'✓ Site restored',close_ticket:'✓ Closed ticket',
+    promote_staff_from_staff:'⭐ Promoted',give_premium_from_staff:'💎 Premium granted'
+  };
+  body.innerHTML = logs.length ? logs.map(l=>`<tr>
+    <td>${new Date(l.ts).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td>
+    <td><span style="font-weight:600">${l.staffName||'—'}</span><div style="font-size:.72rem;color:var(--muted)">${l.staffId||''}</div></td>
+    <td><span style="font-size:.82rem">${actionLabels[l.action]||l.action}</span></td>
+    <td style="font-size:.82rem">${l.targetName||'—'}</td>
+    <td style="font-size:.8rem;color:var(--muted);max-width:200px;">${l.reason||'—'}</td>
+  </tr>`).join('') : `<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--muted);">No activity logged yet.</td></tr>`;
+}
+
+// ── SITE CONTROL ─────────────────────────────────────
+function initShutdownSection(){
+  const sd = JSON.parse(localStorage.getItem('ss_shutdown')||'null');
+  const status = document.getElementById('shutdownStatus');
+  const shutBtn = document.getElementById('shutdownBtn');
+  const restBtn = document.getElementById('restoreBtn');
+  if(!status) return;
+  if(sd && sd.active){
+    status.style.background='#fef2f2';status.style.borderColor='#fca5a5';status.style.color='#dc2626';
+    status.innerHTML='🔴 Site is currently <strong>SHUT DOWN</strong>. Users are redirected to maintenance page.';
+    shutBtn.style.display='none'; restBtn.style.display='block';
+  } else {
+    status.style.background='#f0fdf4';status.style.borderColor='#bbf7d0';status.style.color='#15803d';
+    status.innerHTML='✓ Site is currently <strong>live</strong> and accessible to all users.';
+    shutBtn.style.display='block'; restBtn.style.display='none';
+  }
+}
+
+function toggleShutdown(shutdown){
+  const staffUser = Auth.getUser();
+  if(!staffUser) return;
+  
+  const reason = prompt(shutdown ? 'Reason for shutdown (required):' : 'Reason for restore (required):');
+  if(!reason) { alert('A reason is required.'); return; }
+  
+  if(shutdown){
+    const msg = document.getElementById('shutdownMsg')?.value || 'Site is temporarily unavailable. Check back shortly.';
+    if(!confirm('CONFIRM: This will redirect ALL non-staff users to the maintenance page immediately. Continue?')) return;
+    localStorage.setItem('ss_shutdown', JSON.stringify({active:true, message:msg, by:staffUser.name, ts:new Date().toISOString()}));
+    ActivityLog.add(staffUser, 'site_shutdown', 'All users', reason, {message:msg});
+  } else {
+    localStorage.setItem('ss_shutdown', JSON.stringify({active:false}));
+    ActivityLog.add(staffUser, 'site_restore', 'All users', reason);
+  }
+  initShutdownSection();
+  showStaffToast(shutdown ? '🔴 Site is now shut down.' : '✓ Site restored.');
+  renderActivityLog();
+}
+
+// ── ADVERTISERS ───────────────────────────────────────
+function renderAdvertisers(){
+  const advs = JSON.parse(localStorage.getItem('ss_advertisers')||'[]');
+  const body = document.getElementById('advertisersBody');
+  if(!body) return;
+  const base = window.location.origin + '/register.html';
+  body.innerHTML = advs.length ? advs.map(a=>`<tr>
+    <td><strong>${a.name}</strong></td>
+    <td style="color:var(--muted)">${a.email}</td>
+    <td><span style="font-family:monospace;background:#f3f4f6;padding:2px 8px;border-radius:4px;font-size:.8rem">${a.code}</span></td>
+    <td><strong>${a.signups||0}</strong></td>
+    <td><button class="action-btn" onclick="copyLink('${base}?ref=${a.code}')">Copy link</button></td>
+    <td><button class="action-btn danger" onclick="removeAdvertiser('${a.id}')">Remove</button></td>
+  </tr>`).join('') : `<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted);">No advertiser accounts.</td></tr>`;
+}
+
+function createAdvertiser(){
+  const name = document.getElementById('advName')?.value.trim();
+  const email = document.getElementById('advEmail')?.value.trim();
+  if(!name||!email){alert('Please enter name and email.');return;}
+  const code = name.toLowerCase().replace(/[^a-z]/g,'') + Math.floor(Math.random()*9000+1000);
+  const advs = JSON.parse(localStorage.getItem('ss_advertisers')||'[]');
+  advs.push({id:Date.now(),name,email,code,signups:0,created:new Date().toISOString()});
+  localStorage.setItem('ss_advertisers',JSON.stringify(advs));
+  document.getElementById('advName').value='';
+  document.getElementById('advEmail').value='';
+  renderAdvertisers();
+  showStaffToast('Advertiser created. Share their unique link.');
+}
+
+function removeAdvertiser(id){
+  if(!confirm('Remove this advertiser?'))return;
+  const advs = JSON.parse(localStorage.getItem('ss_advertisers')||'[]').filter(a=>a.id!=id);
+  localStorage.setItem('ss_advertisers',JSON.stringify(advs));
+  renderAdvertisers();
+}
+
+function copyLink(url){
+  navigator.clipboard.writeText(url).then(()=>showStaffToast('Link copied!'));
+}
+
+// ── ENHANCED TICKETS ──────────────────────────────────
+let activeTicketId = null;
+
+function renderTickets(){
+  const ts = JSON.parse(localStorage.getItem('ss_tickets')||'[]');
+  const q = document.getElementById('ticketSearch')?.value.toLowerCase()||'';
+  const sf = document.getElementById('ticketStatusFilter')?.value||'';
+  const df = document.getElementById('ticketDateFilter')?.value||'';
+  
+  let filtered = ts.filter(t => {
+    if(sf && t.status!==sf) return false;
+    if(df && !t.createdAt.startsWith(df)) return false;
+    if(q && !t.name.toLowerCase().includes(q) && !t.subject.toLowerCase().includes(q) && !t.email?.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  
+  document.getElementById('ticketsBody').innerHTML = filtered.length ? filtered.map(t=>`<tr>
+    <td style="font-family:monospace;font-size:.75rem">${t.id}</td>
+    <td>${t.name}</td>
+    <td style="color:var(--muted);font-size:.82rem">${t.email||'—'}</td>
+    <td>${t.cat||t.category||'—'}</td>
+    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.subject}</td>
+    <td style="font-size:.8rem;color:var(--muted)">${new Date(t.createdAt).toLocaleDateString('en-GB')}</td>
+    <td><span class="badge ${t.status==='closed'?'badge-grey':t.status==='in_progress'?'badge-blue':'badge-green'}">${t.status||'open'}</span></td>
+    <td>
+      <button class="action-btn" onclick="openTicket('${t.id}')">View &amp; Reply</button>
+      <button class="action-btn" onclick="closeTicket('${t.id}')">Close</button>
+    </td>
+  </tr>`).join('') : `<tr><td colspan="8" style="padding:24px;text-align:center;color:var(--muted);">No tickets found.</td></tr>`;
+}
+
+function openTicket(id){
+  const ts = JSON.parse(localStorage.getItem('ss_tickets')||'[]');
+  const t = ts.find(x=>x.id===id);
+  if(!t) return;
+  activeTicketId = id;
+  const detail = document.getElementById('ticketDetail');
+  const content = document.getElementById('ticketDetailContent');
+  detail.style.display='block';
+  content.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;font-size:.85rem;">
+      <div><span style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted)">From</span><br/><strong>${t.name}</strong> — ${t.email||'no email'}</div>
+      <div><span style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted)">Category</span><br/>${t.cat||t.category||'General'}</div>
+      <div><span style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted)">Subject</span><br/>${t.subject}</div>
+      <div><span style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted)">Date</span><br/>${new Date(t.createdAt).toLocaleString('en-GB')}</div>
+    </div>
+    <div style="background:#f9f9f9;border-radius:8px;padding:14px;font-size:.87rem;line-height:1.7;margin-bottom:16px;">${t.message}</div>
+    ${t.replies?.length ? '<div style="font-size:.8rem;font-weight:700;margin-bottom:8px;">Previous replies:</div>' + t.replies.map(r=>`<div style="background:#eff6ff;border-left:3px solid #1c4ed8;padding:10px 14px;border-radius:0 8px 8px 0;font-size:.83rem;margin-bottom:8px;"><strong>Support</strong> · ${new Date(r.ts).toLocaleString('en-GB')}<br/>${r.message}</div>`).join('') : ''}
+  `;
+  document.getElementById('ticketStatusChange').value = t.status || 'open';
+  detail.scrollIntoView({behavior:'smooth'});
+}
+
+function sendTicketReply(){
+  const reply = document.getElementById('ticketReply')?.value.trim();
+  if(!reply) {alert('Please type a reply.');return;}
+  const ts = JSON.parse(localStorage.getItem('ss_tickets')||'[]');
+  const idx = ts.findIndex(x=>x.id===activeTicketId);
+  if(idx<0) return;
+  if(!ts[idx].replies) ts[idx].replies=[];
+  ts[idx].replies.push({message:reply,ts:new Date().toISOString(),by:'staff'});
+  ts[idx].status='in_progress';
+  localStorage.setItem('ss_tickets',JSON.stringify(ts));
+  document.getElementById('ticketReply').value='';
+  showStaffToast('Reply saved. In production this would email the user.');
+  renderTickets();
+  openTicket(activeTicketId);
+  const staffUser = Auth.getUser();
+  if(staffUser) ActivityLog.add(staffUser,'close_ticket',ts[idx].name,'Replied to ticket');
+}
+
+function updateTicketStatus(){
+  const newStatus = document.getElementById('ticketStatusChange')?.value;
+  if(!newStatus) return;
+  const reason = prompt('Reason for status change (required):');
+  if(!reason) return;
+  const ts = JSON.parse(localStorage.getItem('ss_tickets')||'[]');
+  const idx = ts.findIndex(x=>x.id===activeTicketId);
+  if(idx<0) return;
+  ts[idx].status = newStatus;
+  if(newStatus==='closed') ts[idx].closedAt = new Date().toISOString();
+  localStorage.setItem('ss_tickets',JSON.stringify(ts));
+  const staffUser = Auth.getUser();
+  if(staffUser) ActivityLog.add(staffUser,'change_status',ts[idx].name,reason,{newStatus});
+  renderTickets();
+  showStaffToast('Ticket status updated.');
+  renderActivityLog();
+}
+
+function closeTicket(id){
+  const reason = prompt('Reason for closing (required):');
+  if(!reason) return;
+  const ts = JSON.parse(localStorage.getItem('ss_tickets')||'[]');
+  const t = ts.find(x=>x.id===id);
+  if(t){t.status='closed';t.closedAt=new Date().toISOString();}
+  localStorage.setItem('ss_tickets',JSON.stringify(ts));
+  const staffUser = Auth.getUser();
+  if(staffUser && t) ActivityLog.add(staffUser,'close_ticket',t.name,reason);
+  renderTickets();
+  renderActivityLog();
+}
+
+// ── SECTION NAV UPDATE ────────────────────────────────
+const sections = ['overview','users','flagged','updates','tickets','api','status','activitylog','shutdown','advertisers','announcements'];
+function showSection(name,el){
+  sections.forEach(s=>{
+    const sec=document.getElementById('section-'+s);
+    if(sec) sec.style.display=s===name?'block':'none';
+  });
+  document.querySelectorAll('.staff-nav a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('sectionTitle').textContent={
+    overview:'Dashboard',users:'All Users',flagged:'Flagged Accounts',
+    updates:'Update Log',tickets:'Support Tickets',api:'API Management',
+    status:'System Status',activitylog:'Activity Log',shutdown:'Site Control',
+    advertisers:'Advertisers',announcements:'Staff Announcements'
+  }[name]||name;
+  if(name==='users')renderUsers();
+  if(name==='flagged')renderFlagged();
+  if(name==='updates')renderUpdates();
+  if(name==='tickets')renderTickets();
+  if(name==='activitylog')renderActivityLog();
+  if(name==='advertisers')renderAdvertisers();
+  if(name==='shutdown')initShutdownSection();
+  if(name==='announcements')renderAnnouncements();
+}
+</script>
+</body>

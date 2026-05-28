@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Upgrade Plan — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/dashboard.css"/>
+<style>
+.plan-wrap{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+.plan-header{text-align:center;margin-bottom:40px;}
+.plan-header h1{font-size:2rem;font-weight:700;margin:0 0 10px;}
+.plan-header p{font-size:.95rem;color:var(--muted);max-width:480px;margin:0 auto;}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:40px;}
+.plan-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;position:relative;transition:box-shadow .2s;}
+.plan-card.popular{border-color:#1c4ed8;box-shadow:0 0 0 2px rgba(28,78,216,.15);}
+.popular-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#1c4ed8;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:4px 16px;border-radius:20px;}
+.plan-name{font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.plan-price{font-size:2.6rem;font-weight:700;color:var(--text);line-height:1;margin-bottom:4px;}
+.plan-price span{font-size:1rem;font-weight:400;color:var(--muted);}
+.plan-desc{font-size:.85rem;color:var(--muted);margin:12px 0 24px;}
+.plan-features{list-style:none;padding:0;margin:0 0 28px;}
+.plan-features li{display:flex;align-items:flex-start;gap:10px;font-size:.875rem;color:var(--text);padding:7px 0;border-bottom:1px solid var(--border);}
+.plan-features li:last-child{border-bottom:none;}
+.plan-features li svg{flex-shrink:0;margin-top:1px;}
+.plan-features li.dim{color:var(--muted);}
+.plan-features li.dim svg{opacity:.35;}
+.btn-plan{display:block;width:100%;padding:13px;border-radius:10px;font-size:.9rem;font-family:inherit;font-weight:700;cursor:pointer;text-align:center;border:none;transition:all .15s;text-decoration:none;box-sizing:border-box;}
+.btn-plan.outline{background:#fff;color:var(--text);border:1.5px solid var(--border);}
+.btn-plan.outline:hover{border-color:var(--text);}
+.btn-plan.filled{background:#1c4ed8;color:#fff;}
+.btn-plan.filled:hover{background:#1e40af;}
+.btn-plan.current{background:#f3f4f6;color:var(--muted);cursor:default;}
+.compare-title{text-align:center;font-size:1.1rem;font-weight:700;margin-bottom:20px;}
+.compare-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.compare-table th{background:#f9f9f9;padding:14px 20px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;}
+.compare-table th:not(:first-child){text-align:center;}
+.compare-table td{padding:13px 20px;font-size:.87rem;color:var(--text);border-top:1px solid var(--border);}
+.compare-table td:not(:first-child){text-align:center;font-weight:600;}
+.compare-table tr:hover td{background:#f9f9f9;}
+.tick{color:#16a34a;}
+.cross{color:#9ca3af;}
+.guarantee{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:24px;text-align:center;margin-top:32px;}
+.guarantee h3{font-size:.95rem;font-weight:700;margin:0 0 6px;color:#15803d;}
+.guarantee p{font-size:.83rem;color:#166534;margin:0;}
+.stripe-badge{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:.78rem;color:var(--muted);}
+.stripe-badge svg{opacity:.6;}
+@media(max-width:640px){.plan-grid{grid-template-columns:1fr;}}
+</style>
+<script src="js/alert.js"></script>
+<script src="js/notifications.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="dash-main">
+    <header class="dash-topbar">
+      <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-right">
+        <a href="dashboard.html" class="topbar-link">Dashboard</a>
+        <div class="topbar-user"><div class="topbar-avatar" id="topbarAvatar">S</div></div>
+      </div>
+    </header>
+    <div class="plan-wrap">
+      <div class="plan-header">
+        <h1>Simple, transparent pricing</h1>
+        <p>Start free. Upgrade when you need more power. Cancel any time.</p>
+      </div>
+
+      <div class="plan-grid">
+        <!-- Free -->
+        <div class="plan-card" id="freePlanCard">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">£0<span>one-time</span></div>
+          <div class="plan-desc">Everything you need to get started. No credit card required.</div>
+          <ul class="plan-features">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>1 homework solve per set</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Shared API access</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>All 8 platforms supported</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>AI Image Solver</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Solve history</li>
+            <li class="dim"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Dedicated API</li>
+            <li class="dim"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Priority queue</li>
+            <li class="dim"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Priority support</li>
+          </ul>
+          <button class="btn-plan current" id="freePlanBtn">Current plan</button>
+        </div>
+
+        <!-- Premium -->
+        <div class="plan-card popular" id="premPlanCard">
+          <div class="popular-tag">MOST POPULAR</div>
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">£4.99<span> one-time</span></div>
+          <div class="plan-desc">Serious students. Dedicated resources, faster solves, priority support.</div>
+          <ul class="plan-features">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>4 homework solves per set</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Dedicated API — faster results</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>All 8 platforms supported</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>AI Image Solver</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Full solve history</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Dedicated API</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Priority queue</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Priority support (2hr response)</li>
+          </ul>
+          <button class="btn-plan filled" id="premPlanBtn" onclick="upgradeToPremium()">Upgrade — £4.99 forever</button>
+        </div>
+      </div>
+
+      <!-- Comparison table -->
+      <div class="compare-title">Full comparison</div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Free</th>
+            <th>Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Solves per homework set</td><td>1</td><td>4</td></tr>
+          <tr><td>API type</td><td>Shared</td><td>Dedicated</td></tr>
+          <tr><td>Platforms</td><td>All 8</td><td>All 8</td></tr>
+          <tr><td>AI Image Solver</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+          <tr><td>Fake time system</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+          <tr><td>Solve history</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+          <tr><td>Priority solve queue</td><td class="cross">—</td><td class="tick">✓</td></tr>
+          <tr><td>Support response time</td><td>24 hrs</td><td>2 hrs</td></tr>
+          <tr><td>Intentional mistake control</td><td class="cross">—</td><td class="tick">✓</td></tr>
+          <tr><td>Receipt PDF download</td><td class="cross">—</td><td class="tick">✓</td></tr>
+          <tr><td>Price</td><td>Free</td><td>£4.99 forever</td></tr>
+        </tbody>
+      </table>
+
+      <div class="guarantee">
+        <h3>💳 Secure payments via Stripe</h3>
+        <p>Your card details are never stored by SmartSolve. Billing is handled entirely by Stripe, PCI-DSS compliant. Cancel any time from Settings → Billing.</p>
+      </div>
+      <div class="stripe-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        256-bit SSL · Stripe payments · GDPR compliant
+      </div>
+    </div>
+    <div class="user-id-badge" id="userIdBadge" style="display:none;">ID: <span id="userIdText"></span></div>
+  </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+Auth.requireAuth();
+const u = Auth.getUser();
+if(u){
+  document.getElementById('userIdBadge').style.display='flex';
+  document.getElementById('userIdText').textContent=u.id;
+  if(u.plan==='premium'){
+    document.getElementById('premPlanBtn').textContent='Current plan';
+    document.getElementById('premPlanBtn').className='btn-plan current';
+    document.getElementById('premPlanBtn').onclick=null;
+    document.getElementById('freePlanBtn').textContent='Downgrade';
+    document.getElementById('freePlanBtn').className='btn-plan outline';
+  }
+}
+
+function upgradeToPremium(){
+  // In production this would create a Stripe Checkout session
+  if(confirm('You will be redirected to Stripe to complete your £4.99 one-time payment.\n\nContinue?')){
+    // Simulate upgrade for demo
+    const u = Auth.getUser();
+    u.plan = 'premium';
+    Auth.setUser(u);
+    alert('✓ Demo upgrade complete! You are now on Premium.\n\n(In production, Stripe Checkout would handle this.)');
+    location.reload();
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Settings — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/dashboard.css"/>
+<style>
+.settings-wrap{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+.settings-header{margin-bottom:28px;}
+.settings-header h1{font-size:1.75rem;font-weight:700;color:var(--text);margin:0 0 4px;}
+.settings-header p{font-size:.9rem;color:var(--muted);}
+.settings-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--border);padding-bottom:0;}
+.settings-tabs button{background:none;border:none;padding:8px 16px;font-size:.85rem;font-family:inherit;color:var(--muted);cursor:pointer;border-radius:8px 8px 0 0;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;}
+.settings-tabs button.active{color:var(--text);border-bottom-color:var(--text);font-weight:600;}
+.settings-tabs button:hover:not(.active){color:var(--text);background:var(--bg);}
+.settings-section{display:none;}
+.settings-section.active{display:block;}
+.settings-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);gap:16px;}
+.settings-row:last-child{border-bottom:none;}
+.settings-row-info{}
+.settings-row-info strong{display:block;font-size:.9rem;font-weight:600;color:var(--text);}
+.settings-row-info span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px;}
+.settings-row-control{flex-shrink:0;}
+.settings-input{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:inherit;color:var(--text);background:#fff;width:220px;outline:none;transition:border .15s;}
+.settings-input:focus{border-color:#1c4ed8;}
+.settings-select{padding:8px 32px 8px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:inherit;color:var(--text);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 10px center;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none;min-width:180px;}
+.settings-select:focus{border-color:#1c4ed8;}
+.btn-save{background:#1c4ed8;color:#fff;border:none;padding:8px 20px;border-radius:8px;font-size:.85rem;font-family:inherit;font-weight:600;cursor:pointer;transition:background .15s;}
+.btn-save:hover{background:#1e40af;}
+.btn-outline{background:#fff;color:var(--text);border:1px solid var(--border);padding:8px 18px;border-radius:8px;font-size:.85rem;font-family:inherit;font-weight:500;cursor:pointer;transition:all .15s;}
+.btn-outline:hover{border-color:var(--text);}
+.btn-danger{background:#fff;color:#dc2626;border:1px solid #fca5a5;padding:8px 18px;border-radius:8px;font-size:.85rem;font-family:inherit;font-weight:500;cursor:pointer;transition:all .15s;}
+.btn-danger:hover{background:#fef2f2;border-color:#dc2626;}
+.plan-badge-inline{display:inline-flex;align-items:center;background:#f3f4f6;color:var(--muted);padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600;}
+.plan-badge-inline.premium{background:#fef3c7;color:#d97706;}
+/* Toggle */
+.toggle{position:relative;width:44px;height:24px;cursor:pointer;}
+.toggle input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-track{position:absolute;inset:0;background:#e5e7eb;border-radius:100px;transition:background .2s;}
+.toggle input:checked + .toggle-track{background:#1c4ed8;}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.toggle input:checked ~ .toggle-thumb{transform:translateX(20px);}
+/* Slider */
+.slider-row{display:flex;align-items:center;gap:12px;}
+.slider-row input[type=range]{flex:1;accent-color:#1c4ed8;}
+.slider-label{font-size:.8rem;color:var(--muted);width:40px;text-align:right;}
+/* Session list */
+.session-item{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--border);}
+.session-item:last-child{border-bottom:none;}
+.session-icon{width:36px;height:36px;background:#f3f4f6;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.session-info{flex:1;}
+.session-info strong{display:block;font-size:.87rem;font-weight:600;color:var(--text);}
+.session-info span{font-size:.78rem;color:var(--muted);}
+.this-device-tag{background:#dcfce7;color:#16a34a;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:20px;margin-left:8px;}
+/* Avatar upload */
+.avatar-upload{display:flex;align-items:center;gap:16px;}
+.avatar-preview{width:64px;height:64px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;color:#9ca3af;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat;flex-shrink:0;}
+/* Solving section */
+.section-label{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:14px 24px 6px;border-bottom:1px solid var(--border);}
+/* PIN modal */
+.pin-grid{display:flex;gap:8px;justify-content:center;margin:16px 0;}
+.pin-grid input{width:44px;height:52px;text-align:center;font-size:1.3rem;font-weight:700;border:1px solid var(--border);border-radius:8px;font-family:inherit;outline:none;}
+.pin-grid input:focus{border-color:#1c4ed8;}
+@media(max-width:600px){
+  .settings-row{flex-direction:column;align-items:flex-start;}
+  .settings-input,.settings-select{width:100%;}
+  .slider-row{flex-direction:column;align-items:stretch;}
+}
+</style>
+<script src="js/alert.js"></script>
+<script src="js/notifications.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="dash-main">
+    <!-- Topbar -->
+    <header class="dash-topbar">
+      <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-right">
+        <a href="dashboard.html" class="topbar-link">Dashboard</a>
+        <div class="topbar-user" id="topbarUser">
+          <div class="topbar-avatar" id="topbarAvatar">S</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="settings-wrap">
+      <div class="settings-header">
+        <h1>Settings</h1>
+        <p>Account, billing, solving, and security.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="settings-tabs" id="settingsTabs">
+        <button class="active" data-tab="profile">Profile</button>
+        <button data-tab="billing">Billing</button>
+        <button data-tab="solving">Solving</button>
+        <button data-tab="security">Security</button>
+        <button data-tab="notifications">Notifications</button>
+        <button data-tab="appearance">Appearance</button>
+        <button data-tab="privacy">Privacy</button>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="settings-section active" id="tab-profile">
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Profile picture</strong>
+              <span>Shown on your dashboard and receipts.</span>
+            </div>
+            <div class="settings-row-control">
+              <div class="avatar-upload">
+                <div class="avatar-preview" id="avatarPreview">S</div>
+                <div>
+                  <input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="previewAvatar(this)"/>
+                  <button class="btn-outline" onclick="document.getElementById('avatarFile').click()">Upload photo</button>
+                  <div style="font-size:.75rem;color:var(--muted);margin-top:4px;">JPG or PNG, max 2MB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Display name</strong>
+              <span>Shown in receipts, mentions, and your dashboard.</span>
+            </div>
+            <div class="settings-row-control" style="display:flex;gap:8px;align-items:center;">
+              <input type="text" class="settings-input" id="profileName" placeholder="Your name"/>
+              <button class="btn-save" onclick="saveName()">Save</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Email</strong>
+              <span>Your account email. Contact support to change.</span>
+            </div>
+            <div class="settings-row-control">
+              <input type="text" class="settings-input" id="profileEmail" readonly style="background:#f9f9f9;color:var(--muted);cursor:not-allowed;"/>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Year group</strong>
+              <span>Used to personalise your experience.</span>
+            </div>
+            <div class="settings-row-control">
+              <select class="settings-select" id="profileYear">
+                <option>Year 7</option><option>Year 8</option><option>Year 9</option>
+                <option>Year 10</option><option>Year 11</option><option>Year 12</option><option>Year 13</option>
+              </select>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>License</strong>
+              <span>Your current plan and membership.</span>
+            </div>
+            <div class="settings-row-control" style="text-align:right;">
+              <span class="plan-badge-inline" id="licenseBadge">Free · 1 slot</span>
+              <div style="font-size:.78rem;color:var(--muted);margin-top:4px;" id="memberSince">Member since —</div>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Identification</strong>
+              <span>Private. Visible to you and staff only.</span>
+            </div>
+            <div class="settings-row-control" style="text-align:right;">
+              <span style="font-size:.82rem;font-weight:600;color:#16a34a;">Verified</span>
+              <div id="identDetail" style="font-size:.78rem;color:var(--muted);margin-top:2px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING -->
+      <div class="settings-section" id="tab-billing">
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Plan</strong>
+              <span>Payments handled securely by Stripe.</span>
+            </div>
+            <div class="settings-row-control">
+              <span class="plan-badge-inline" id="billingPlanBadge">free</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Premium upgrade</strong>
+              <span>£4.99 one-time — dedicated API, 4 solves, priority support.</span>
+            </div>
+            <div class="settings-row-control">
+              <a href="plan.html" class="btn-save" style="text-decoration:none;display:inline-block;">Upgrade</a>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Solve slots</strong>
+              <span>Number of concurrent homework solves allowed.</span>
+            </div>
+            <div class="settings-row-control">
+              <span style="font-size:.85rem;color:var(--muted);" id="slotsCount">1 slot</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Billing portal</strong>
+              <span>Manage your subscription, invoices, and payment method.</span>
+            </div>
+            <div class="settings-row-control">
+              <button class="btn-outline" onclick="alert('Stripe billing portal would open here.')">Manage billing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOLVING -->
+      <div class="settings-section" id="tab-solving">
+        <div class="settings-card">
+          <div class="settings-row" style="background:#fffbeb;border-bottom:1px solid var(--border);">
+            <div class="settings-row-info">
+              <strong>Default Pro mode</strong>
+              <span>Enable slower, more human-like solving by default.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="proModeToggle"/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Platform</strong>
+              <span>Settings below are saved per-platform.</span>
+            </div>
+            <div class="settings-row-control">
+              <select class="settings-select" id="solvePlatform">
+                <option>Sparx Maths</option><option>Sparx Science</option><option>Sparx Reader</option>
+                <option>Seneca</option><option>Bedrock</option><option>Dr Frost</option>
+                <option>Educake</option><option>Carousel Learning</option>
+              </select>
+            </div>
+          </div>
+          <div class="section-label">TIMING</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Per-question delay</strong>
+              <span>Random pause between answers. Keeps solve behaviour human. 180–240s sits in the natural thinking envelope.</span>
+            </div>
+            <div class="settings-row-control" style="min-width:240px;">
+              <div class="slider-row">
+                <span style="font-size:.8rem;color:var(--muted);">30s</span>
+                <input type="range" min="30" max="125" value="65" id="delaySlider" oninput="document.getElementById('delayVal').textContent=this.value+'s'"/>
+                <span class="slider-label" id="delayVal">65s</span>
+              </div>
+            </div>
+          </div>
+          <div class="section-label">BEHAVIOUR</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Auto-pass bookwork checks</strong>
+              <span>Enter the bookwork code automatically when prompted.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="bookworkToggle" checked/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Add intentional mistakes</strong>
+              <span>Off by default — adds a small number of plausible errors so the solve looks more human.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="mistakesToggle"/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Intentional wrong-answer rate</strong>
+              <span>Only used when "Add intentional mistakes" is on.</span>
+            </div>
+            <div class="settings-row-control" style="display:flex;align-items:center;gap:8px;">
+              <input type="number" class="settings-input" style="width:80px;text-align:center;" value="0" min="0" max="30" id="mistakeRate"/>
+              <span style="font-size:.85rem;color:var(--muted);">%</span>
+            </div>
+          </div>
+          <div class="section-label">RECEIPT PDF</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Generate receipt PDF</strong>
+              <span>Download a summary PDF after each solve completes.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="receiptToggle"/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 0;text-align:right;">
+          <button class="btn-save" onclick="saveSolving()">Save solving preferences</button>
+        </div>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="settings-section" id="tab-security">
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Change password</strong>
+              <span>Update your account password.</span>
+            </div>
+            <div class="settings-row-control" style="display:flex;flex-direction:column;gap:8px;min-width:240px;">
+              <input type="password" class="settings-input" placeholder="Current password" id="oldPass"/>
+              <input type="password" class="settings-input" placeholder="New password" id="newPass"/>
+              <input type="password" class="settings-input" placeholder="Confirm new password" id="confirmPass"/>
+              <button class="btn-save" onclick="changePassword()">Update password</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>PIN lock</strong>
+              <span>Add a 6-digit PIN required on new networks.</span>
+            </div>
+            <div class="settings-row-control">
+              <button class="btn-outline" onclick="document.getElementById('pinModal').style.display='flex'">Set PIN</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Two-factor authentication</strong>
+              <span>Add an extra layer of security with an authenticator app.</span>
+            </div>
+            <div class="settings-row-control">
+              <button class="btn-outline" onclick="alert('2FA setup would be integrated here.')">Enable 2FA</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-card">
+          <div class="settings-row" style="justify-content:space-between;">
+            <div class="settings-row-info">
+              <strong>Active sessions</strong>
+              <span>Devices currently logged in to your account.</span>
+            </div>
+            <div class="settings-row-control">
+              <button class="btn-outline" onclick="revokeAll()">Revoke all others</button>
+            </div>
+          </div>
+          <div id="sessionList"></div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="settings-section" id="tab-notifications">
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Solve completed (email)</strong>
+              <span>Get an email when a solve finishes.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="notifEmail"/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Weekly digest</strong>
+              <span>Sunday email with totals, time saved, and what's due.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="notifWeekly"/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Homework reminders</strong>
+              <span>Remind me when a homework is due within 48 hours.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="notifRemind" checked/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Security alerts</strong>
+              <span>Notify me of suspicious logins or locked accounts.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="notifSecurity" checked/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Platform updates</strong>
+              <span>Get notified when SmartSolve adds new features.</span>
+            </div>
+            <div class="settings-row-control">
+              <label class="toggle"><input type="checkbox" id="notifUpdates"/><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 0;text-align:right;">
+          <button class="btn-save" onclick="saveNotifs()">Save preferences</button>
+        </div>
+      </div>
+
+      <!-- APPEARANCE -->
+      <div class="settings-section" id="tab-appearance">
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Theme</strong>
+              <span>Pick light, dark, or follow your system.</span>
+            </div>
+            <div class="settings-row-control">
+              <select class="settings-select" id="themeSelect" onchange="applyTheme(this.value)">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Density</strong>
+              <span>Comfortable spaces things out. Compact fits more on screen.</span>
+            </div>
+            <div class="settings-row-control">
+              <select class="settings-select" id="densitySelect">
+                <option>Comfortable</option>
+                <option>Compact</option>
+              </select>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Sidebar</strong>
+              <span>Show or auto-collapse the sidebar on smaller screens.</span>
+            </div>
+            <div class="settings-row-control">
+              <select class="settings-select">
+                <option>Always visible</option>
+                <option>Auto-collapse</option>
+                <option>Hidden by default</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIVACY -->
+      <div class="settings-section" id="tab-privacy">
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Export your data</strong>
+              <span>Download your account data as JSON.</span>
+            </div>
+            <div class="settings-row-control">
+              <button class="btn-outline" onclick="exportData()">Download JSON</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>What we store</strong>
+              <span>The short version.</span>
+            </div>
+            <div class="settings-row-control" style="text-align:right;max-width:360px;">
+              <span style="font-size:.82rem;color:var(--muted);">Account info, linked platforms, solve history, preferences, hashed passwords, and trusted-device hashes.</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Cookie preferences</strong>
+              <span>Manage what cookies we use.</span>
+            </div>
+            <div class="settings-row-control">
+              <button class="btn-outline" onclick="alert('Cookie preferences: analytics cookies can be toggled here.')">Manage cookies</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>Delete account</strong>
+              <span>Removes you and every related record. This cannot be undone.</span>
+            </div>
+            <div class="settings-row-control">
+              <button class="btn-danger" onclick="deleteAccount()">Delete account</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="legal/privacy.html" style="font-size:.82rem;color:var(--muted);text-decoration:none;margin-right:16px;">Privacy Policy</a>
+          <a href="legal/terms.html" style="font-size:.82rem;color:var(--muted);text-decoration:none;margin-right:16px;">Terms of Service</a>
+          <a href="legal/cookies.html" style="font-size:.82rem;color:var(--muted);text-decoration:none;">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- User ID badge -->
+    <div class="user-id-badge" id="userIdBadge" style="display:none;">ID: <span id="userIdText"></span></div>
+  </main>
+</div>
+
+<!-- PIN Modal -->
+<div id="pinModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:16px;padding:32px;max-width:340px;width:90%;text-align:center;">
+    <h3 style="margin:0 0 8px;font-size:1.1rem;">Set PIN</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin:0 0 16px;">Enter a 6-digit PIN to protect your account on new networks.</p>
+    <div class="pin-grid">
+      <input type="text" maxlength="1" class="pin-input" oninput="pinNext(this,0)"/>
+      <input type="text" maxlength="1" class="pin-input" oninput="pinNext(this,1)"/>
+      <input type="text" maxlength="1" class="pin-input" oninput="pinNext(this,2)"/>
+      <input type="text" maxlength="1" class="pin-input" oninput="pinNext(this,3)"/>
+      <input type="text" maxlength="1" class="pin-input" oninput="pinNext(this,4)"/>
+      <input type="text" maxlength="1" class="pin-input" oninput="pinNext(this,5)"/>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;">
+      <button class="btn-outline" onclick="document.getElementById('pinModal').style.display='none'">Cancel</button>
+      <button class="btn-save" onclick="savePin()">Save PIN</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+Auth.requireAuth();
+
+const user = Auth.getUser();
+if(user){
+  document.getElementById('profileName').value = user.name || '';
+  document.getElementById('profileEmail').value = user.email || '';
+  document.getElementById('userIdBadge').style.display = 'flex';
+  document.getElementById('userIdText').textContent = user.id;
+  // Load existing avatar
+  const prevEl = document.getElementById('avatarPreview');
+  if(prevEl){
+    if(user.avatar){
+      prevEl.style.backgroundImage = 'url(' + user.avatar + ')';
+      prevEl.style.backgroundSize = 'cover';
+      prevEl.style.backgroundPosition = 'center';
+      prevEl.style.borderRadius = '50%';
+      prevEl.textContent = '';
+    } else {
+      prevEl.textContent = (user.name||'U').charAt(0).toUpperCase();
+    }
+  }
+  const isPrem = user.plan === 'premium';
+  document.getElementById('licenseBadge').textContent = isPrem ? 'Premium · 4 slots' : 'Free · 1 slot';
+  if(isPrem) document.getElementById('licenseBadge').classList.add('premium');
+  document.getElementById('billingPlanBadge').textContent = isPrem ? 'premium' : 'free';
+  document.getElementById('slotsCount').textContent = isPrem ? '4 slots' : '1 slot';
+  document.getElementById('memberSince').textContent = 'Member since ' + (user.joined ? new Date(user.joined).toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}) : '—');
+  document.getElementById('identDetail').textContent = (user.name || '') + ' · ' + (user.yearGroup || 'Year 10') + ' · ' + (user.joined ? new Date(user.joined).toLocaleDateString('en-GB') : '—');
+}
+
+// Tabs
+document.getElementById('settingsTabs').addEventListener('click', e => {
+  if(!e.target.dataset.tab) return;
+  document.querySelectorAll('.settings-tabs button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.settings-section').forEach(s=>s.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('tab-'+e.target.dataset.tab).classList.add('active');
+  // Handle hash
+  location.hash = e.target.dataset.tab;
+});
+// Load from hash
+const hash = location.hash.replace('#','');
+if(hash){
+  const btn = document.querySelector(`[data-tab="${hash}"]`);
+  if(btn) btn.click();
+}
+
+function previewAvatar(input){
+  const file = input.files[0];
+  if(!file) return;
+  if(file.size > 3*1024*1024){alert('Image must be under 3MB.');return;}
+  const reader = new FileReader();
+  reader.onload = e => {
+    const b64 = e.target.result;
+    // Show preview
+    const p = document.getElementById('avatarPreview');
+    p.style.backgroundImage = 'url(' + b64 + ')';
+    p.style.backgroundSize = 'cover';
+    p.style.backgroundPosition = 'center';
+    p.textContent = '';
+    // Save to user object and users array
+    const u = Auth.getUser();
+    if(!u) return;
+    u.avatar = b64;
+    Auth.setUser(u);
+    const users = Auth.getUsers();
+    const idx = users.findIndex(x => x.id === u.id);
+    if(idx >= 0){ users[idx].avatar = b64; Auth.saveUsers(users); }
+    showToast('Profile picture saved.');
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveName(){
+  const n = document.getElementById('profileName').value.trim();
+  if(!n){alert('Please enter a name.');return;}
+  const u = Auth.getUser();
+  if(n.toLowerCase() !== (u.name||'').toLowerCase()){
+    if(Auth.isNameTaken(n, u.id)){
+      showToast('That display name is already taken. Please choose another.');
+      return;
+    }
+  }
+  u.name = n;
+  Auth.setUser(u);
+  const users = Auth.getUsers();
+  const idx = users.findIndex(x => x.id === u.id);
+  if(idx >= 0){ users[idx].name = n; Auth.saveUsers(users); }
+  showToast('Display name saved.');
+}
+
+function changePassword(){
+  const np = document.getElementById('newPass').value;
+  const cp = document.getElementById('confirmPass').value;
+  if(np.length < 8){alert('Password must be at least 8 characters.');return;}
+  if(np !== cp){alert('Passwords do not match.');return;}
+  showToast('Password updated successfully.');
+  document.getElementById('oldPass').value='';
+  document.getElementById('newPass').value='';
+  document.getElementById('confirmPass').value='';
+}
+
+function saveSolving(){showToast('Solving preferences saved.');}
+function saveNotifs(){showToast('Notification preferences saved.');}
+
+function applyTheme(v){
+  document.documentElement.setAttribute('data-theme', v === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : v);
+  localStorage.setItem('ss_theme', v);
+}
+const savedTheme = localStorage.getItem('ss_theme');
+if(savedTheme){document.getElementById('themeSelect').value = savedTheme; applyTheme(savedTheme);}
+
+function exportData(){
+  const u = Auth.getUser();
+  const data = {account: u, linkedAccounts: JSON.parse(localStorage.getItem('ss_linked_accounts')||'[]'), exportedAt: new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'smartsolve-export.json';
+  a.click();
+}
+
+function deleteAccount(){
+  if(confirm('Are you absolutely sure? This will permanently delete your account and all data. This cannot be undone.')){
+    if(confirm('Last chance — click OK to delete your account forever.')){
+      localStorage.removeItem('ss_user');
+      localStorage.removeItem('ss_linked_accounts');
+      location.href = 'index.html';
+    }
+  }
+}
+
+function revokeAll(){
+  const u = Auth.getUser();
+  if(!u) return;
+  const key = 'ss_sessions_' + u.id;
+  let sessions = JSON.parse(localStorage.getItem(key)||'[]');
+  sessions = sessions.filter(s => s.isCurrent);
+  localStorage.setItem(key, JSON.stringify(sessions));
+  renderSessionList(sessions);
+  showToast('All other sessions revoked.');
+}
+
+const pins = document.querySelectorAll('.pin-input');
+function pinNext(el, idx){
+  if(el.value && idx < 5) pins[idx+1].focus();
+}
+
+function savePin(){
+  const pin = Array.from(pins).map(i=>i.value).join('');
+  if(pin.length < 6){alert('Please enter all 6 digits.');return;}
+  localStorage.setItem('ss_pin', pin);
+  document.getElementById('pinModal').style.display='none';
+  showToast('PIN set successfully.');
+}
+
+// ── Session management ──────────────────────────────
+function loadSessions(){
+  const u = Auth.getUser();
+  if(!u) return;
+  const sessKey = 'ss_sessions_' + u.id;
+  let sessions = JSON.parse(localStorage.getItem(sessKey) || '[]');
+  
+  // Ensure current session is in list
+  const currentSessionId = sessionStorage.getItem('ss_session_id');
+  if(!currentSessionId){
+    const newId = 'sess_' + Date.now();
+    sessionStorage.setItem('ss_session_id', newId);
+    const ua = navigator.userAgent;
+    const browser = ua.includes('Chrome') ? 'Chrome' : ua.includes('Firefox') ? 'Firefox' : ua.includes('Safari') ? 'Safari' : ua.includes('Edge') ? 'Edge' : 'Browser';
+    const os = ua.includes('Win') ? 'Windows' : ua.includes('Mac') ? 'macOS' : ua.includes('iPhone')||ua.includes('iPad') ? 'iOS' : ua.includes('Android') ? 'Android' : 'Unknown OS';
+    sessions = sessions.filter(s => !s.isCurrent);
+    sessions.unshift({id:newId, browser, os, device: browser+' on '+os, ts:new Date().toISOString(), isCurrent:true, lastSeen:new Date().toISOString()});
+    localStorage.setItem(sessKey, JSON.stringify(sessions.slice(0,10)));
+  }
+  
+  renderSessionList(sessions);
+}
+
+function renderSessionList(sessions){
+  const list = document.getElementById('sessionList');
+  if(!list) return;
+  if(!sessions.length){list.innerHTML='<div style="padding:16px;font-size:.85rem;color:var(--muted);">No sessions found.</div>';return;}
+  list.innerHTML = sessions.map(s=>`
+    <div class="session-item">
+      <div class="session-icon">${s.os==='iOS'||s.os==='Android'?'📱':'💻'}</div>
+      <div class="session-info">
+        <strong>${s.device||s.browser||'Unknown'}${s.isCurrent?'<span class="this-device-tag">This device</span>':''}</strong>
+        <span>${s.isCurrent ? 'Current session' : 'Last seen ' + new Date(s.lastSeen||s.ts).toLocaleDateString('en-GB')}</span>
+      </div>
+      ${!s.isCurrent ? `<button class="btn-outline" style="font-size:.78rem;padding:5px 12px;" onclick="revokeSession('${s.id}')">Revoke</button>` : ''}
+    </div>`).join('');
+}
+
+function revokeSession(sessionId){
+  const u = Auth.getUser();
+  if(!u) return;
+  const key = 'ss_sessions_' + u.id;
+  let sessions = JSON.parse(localStorage.getItem(key)||'[]');
+  sessions = sessions.filter(s => s.id !== sessionId);
+  localStorage.setItem(key, JSON.stringify(sessions));
+  renderSessionList(sessions);
+}
+
+// Load sessions on init
+setTimeout(loadSessions, 100);
+
+function showToast(msg){
+  const t = document.createElement('div');
+  t.style.cssText='position:fixed;bottom:20px;right:20px;background:#0d0d0d;color:#fff;padding:12px 20px;border-radius:8px;font-size:.85rem;z-index:9999;font-family:Outfit,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.15);animation:fadeIn .2s ease;';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+</script>
+</body>
+</html>

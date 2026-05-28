@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Advertiser Dashboard — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/dashboard.css"/>
+<script src="js/alert.js"></script>
+<style>
+.adv-wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px;}
+.adv-header{margin-bottom:28px;}
+.adv-header h1{font-size:1.75rem;font-weight:700;margin:0 0 4px;}
+.adv-header p{font-size:.9rem;color:var(--text-muted);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+.stat-box .lbl{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;}
+.stat-box .val{font-size:1.6rem;font-weight:700;color:var(--text);}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:20px;}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-header h3{font-size:.95rem;font-weight:700;margin:0;}
+.card-body{padding:20px;}
+.ref-link-box{background:#f9f9f9;border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-family:monospace;font-size:.87rem;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;word-break:break-all;}
+.btn-copy{background:#0d0d0d;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;flex-shrink:0;}
+.btn-copy:hover{background:#222;}
+.idea-card{background:#f9f9f9;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:10px;}
+.idea-card .idea-title{font-weight:700;font-size:.9rem;margin-bottom:6px;}
+.idea-card .idea-meta{font-size:.78rem;color:var(--text-muted);margin-bottom:8px;}
+.idea-card .idea-desc{font-size:.83rem;line-height:1.6;color:#374151;}
+.idea-tag{display:inline-block;background:#eff6ff;color:#1c4ed8;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:20px;margin-right:4px;}
+.btn-gen{background:#1c4ed8;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-family:'Manrope',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;}
+.btn-gen:hover{background:#1e40af;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.form-input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Manrope',sans-serif;font-size:.87rem;outline:none;box-sizing:border-box;}
+.form-input:focus{border-color:#1c4ed8;}
+.form-textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Manrope',sans-serif;font-size:.87rem;resize:vertical;min-height:100px;outline:none;box-sizing:border-box;}
+.btn-submit{background:#0d0d0d;color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:'Manrope',sans-serif;font-size:.87rem;font-weight:700;cursor:pointer;}
+.progress-bar{height:6px;background:#e5e7eb;border-radius:100px;overflow:hidden;margin-top:8px;}
+.progress-fill{height:100%;background:#1c4ed8;border-radius:100px;transition:width .4s;}
+@media(max-width:640px){.stats-grid{grid-template-columns:1fr 1fr;}.form-row{grid-template-columns:1fr;}}
+</style>
+<script src="js/notifications.js"></script>
+</head>
+<body>
+<div class="app-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="advertiserSidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 44 44" fill="none"><path d="M36 8H16C11 8 8 11 8 16C8 21 11 24 16 24H30C35 24 38 27 38 32C38 37 35 40 30 40H10" stroke="white" stroke-width="5" stroke-linecap="square"/></svg>
+        </div>
+        SmartSolve
+      </a>
+    </div>
+    <div class="sidebar-section-label">Advertiser</div>
+    <ul class="sidebar-nav">
+      <li><a href="advertiser.html" class="sidebar-link active"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>Dashboard</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="advAvatar">A</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="advName">Advertiser</div>
+          <div class="sidebar-user-plan">Advertiser Account</div>
+        </div>
+      </div>
+      <div id="advId" style="font-size:10px;color:var(--text-muted);padding:3px 14px 6px;font-family:monospace;"></div>
+    </div>
+  </aside>
+  <main class="app-main">
+    <div class="app-topbar">
+      <div>
+        <div class="topbar-title">Advertiser Dashboard</div>
+        <div class="topbar-sub">Track your referrals and content ideas</div>
+      </div>
+    </div>
+    <div class="adv-wrap">
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-box"><div class="lbl">Total signups</div><div class="val" id="statSignups">0</div></div>
+        <div class="stat-box"><div class="lbl">This month</div><div class="val" id="statMonth">0</div></div>
+        <div class="stat-box"><div class="lbl">Ref link clicks</div><div class="val" id="statClicks">—</div></div>
+        <div class="stat-box"><div class="lbl">Conversion rate</div><div class="val" id="statConv">—</div></div>
+      </div>
+
+      <!-- Referral link -->
+      <div class="card">
+        <div class="card-header"><h3>Your referral link</h3></div>
+        <div class="card-body">
+          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px;">Share this link. Every person who registers through it is tracked to your account.</p>
+          <div class="ref-link-box">
+            <span id="refLink">Loading...</span>
+            <button class="btn-copy" onclick="copyRefLink()">Copy link</button>
+          </div>
+          <p style="font-size:.78rem;color:var(--text-muted);margin-top:10px;">You can also use <code style="background:#f3f4f6;padding:2px 6px;border-radius:4px;">?ref=YOUR_CODE</code> on any SmartSolve page.</p>
+        </div>
+      </div>
+
+      <!-- Video ideas -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Content ideas</h3>
+          <button class="btn-gen" onclick="generateIdeas()">✨ Generate ideas</button>
+        </div>
+        <div class="card-body">
+          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px;">Content ideas tailored to SmartSolve. Use these for videos, posts, and shorts.</p>
+          <div id="ideasList">
+            <div class="idea-card"><div class="idea-title">📱 "I let an AI do my Sparx homework for a week"</div><div class="idea-meta"><span class="idea-tag">YouTube</span><span class="idea-tag">Trending format</span></div><div class="idea-desc">Document the experiment format — set up SmartSolve, show it running in real time, reveal the results. High-retention format with a clear hook. Target: Year 9–11 students.</div></div>
+            <div class="idea-card"><div class="idea-title">⚡ "How students are saving 5 hours a week on homework"</div><div class="idea-meta"><span class="idea-tag">Short-form</span><span class="idea-tag">TikTok/Reels</span></div><div class="idea-desc">Fast-paced before/after — homework mountain vs homework done. Show the platform in 15 seconds, cut to free time. Call to action: "Link in bio."</div></div>
+            <div class="idea-card"><div class="idea-title">🎓 "Study smarter not harder — my full homework setup"</div><div class="idea-meta"><span class="idea-tag">YouTube</span><span class="idea-tag">Study-with-me</span></div><div class="idea-desc">Film a "study with me" where SmartSolve handles the platform homework while you focus on actual revision. Positions SmartSolve as a smart tool, not a cheat.</div></div>
+            <div class="idea-card"><div class="idea-title">🔥 "Rating every UK homework platform" (feat. SmartSolve)</div><div class="idea-meta"><span class="idea-tag">Review format</span><span class="idea-tag">High engagement</span></div><div class="idea-desc">Rate Sparx, Seneca, Bedrock, Dr Frost etc. — frustration is relatable content. Introduce SmartSolve as the solution at the end. Opinion-based content performs well.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit idea -->
+      <div class="card">
+        <div class="card-header"><h3>Submit a content idea</h3></div>
+        <div class="card-body">
+          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px;">Submit your own content idea for approval. Good ideas get featured and promoted.</p>
+          <div class="form-row">
+            <div>
+              <label style="display:block;font-size:.78rem;font-weight:700;margin-bottom:5px;">Title</label>
+              <input type="text" class="form-input" id="ideaTitle" placeholder="Content title"/>
+            </div>
+            <div>
+              <label style="display:block;font-size:.78rem;font-weight:700;margin-bottom:5px;">Platform</label>
+              <select class="form-input" id="ideaPlatform">
+                <option>YouTube</option><option>TikTok</option><option>Instagram Reels</option><option>Twitter/X</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="display:block;font-size:.78rem;font-weight:700;margin-bottom:5px;">Description</label>
+            <textarea class="form-textarea" id="ideaDesc" placeholder="Describe your content concept, target audience, and how you'd feature SmartSolve..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitIdea()">Submit idea</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+// Check user is an advertiser
+const user = Auth.getUser();
+if(!user){window.location.href='login.html';} 
+
+// Find this user's advertiser record
+const advertisers = JSON.parse(localStorage.getItem('ss_advertisers')||'[]');
+const myAdv = advertisers.find(a => a.email === (user?.email || ''));
+
+if(!myAdv && user?.role !== 'admin' && user?.role !== 'staff'){
+  // Not an advertiser - redirect
+  document.querySelector('.app-main').innerHTML = '<div style="padding:60px;text-align:center;"><h2 style="font-family:Outfit,sans-serif">Access restricted</h2><p style="margin-top:10px;color:#767676">This page is for advertiser accounts only.</p><a href="dashboard.html" style="display:inline-block;margin-top:20px;background:#0d0d0d;color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-weight:700;">Back to dashboard</a></div>';
+} else {
+  // Populate
+  if(user){
+    document.getElementById('advAvatar').textContent = user.name?.charAt(0).toUpperCase()||'A';
+    document.getElementById('advName').textContent = user.name||'Advertiser';
+    document.getElementById('advId').textContent = 'ID: ' + user.id;
+  }
+  
+  const code = myAdv?.code || (user?.id || 'DEMO');
+  const link = window.location.origin + '/register.html?ref=' + code;
+  document.getElementById('refLink').textContent = link;
+  document.getElementById('statSignups').textContent = myAdv?.signups || 0;
+}
+
+function copyRefLink(){
+  const link = document.getElementById('refLink').textContent;
+  navigator.clipboard.writeText(link).then(()=>{
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent='Copied!';
+    setTimeout(()=>btn.textContent='Copy link',2000);
+  });
+}
+
+function generateIdeas(){
+  const btn = document.querySelector('.btn-gen');
+  btn.textContent='Generating...';
+  btn.disabled=true;
+  const newIdeas = [
+    {title:'🧪 "I tested if Sparx could detect SmartSolve"',tag:'Experiment',platform:'YouTube',desc:'A controlled experiment showing what Sparx can and can\'t detect. Creates trust through transparency. High-engagement format.'},
+    {title:'😤 "When your teacher assigns Sparx the night before"',tag:'Relatable',platform:'TikTok',desc:'Reaction + solution video. Maximum relatability for any UK secondary school student. SmartSolve shown as the save.'},
+    {title:'📚 "All 8 homework platforms ranked"',tag:'Tier list',platform:'YouTube',desc:'Tier-list format covering Sparx, Seneca, Bedrock, Dr Frost, Educake etc. Extremely shareable. SmartSolve saves them all.'},
+    {title:'🕐 "I saved 20 hours this month — here\'s how"',tag:'Productivity',platform:'Reels',desc:'Time-saving transformation. Before: drowning in homework. After: time for revision, sport, gaming. Clear, measurable value.'},
+  ];
+  setTimeout(()=>{
+    const list = document.getElementById('ideasList');
+    newIdeas.forEach(idea=>{
+      const div=document.createElement('div');
+      div.className='idea-card';
+      div.innerHTML=`<div class="idea-title">${idea.title}</div><div class="idea-meta"><span class="idea-tag">${idea.platform}</span><span class="idea-tag">${idea.tag}</span></div><div class="idea-desc">${idea.desc}</div>`;
+      list.appendChild(div);
+    });
+    btn.textContent='✨ Generate more';
+    btn.disabled=false;
+  },1200);
+}
+
+function submitIdea(){
+  const title=document.getElementById('ideaTitle').value.trim();
+  const desc=document.getElementById('ideaDesc').value.trim();
+  if(!title||!desc){alert('Please fill in both fields.');return;}
+  const ideas=JSON.parse(localStorage.getItem('ss_adv_ideas')||'[]');
+  ideas.push({title,desc,platform:document.getElementById('ideaPlatform').value,by:user?.name,byId:user?.id,ts:new Date().toISOString(),status:'pending'});
+  localStorage.setItem('ss_adv_ideas',JSON.stringify(ideas));
+  document.getElementById('ideaTitle').value='';
+  document.getElementById('ideaDesc').value='';
+  alert('Idea submitted! Staff will review it shortly.');
+}
+</script>
+</body>
+</html>

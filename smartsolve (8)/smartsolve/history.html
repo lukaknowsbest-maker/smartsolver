@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>History — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/dashboard.css"/>
+<style>
+.history-wrap{max-width:900px;margin:0 auto;padding:40px 24px 80px;}
+.history-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
+.history-header h1{font-size:1.75rem;font-weight:700;margin:0;}
+.history-filters{display:flex;gap:8px;flex-wrap:wrap;}
+.filter-btn{background:#fff;border:1px solid var(--border);padding:7px 14px;border-radius:8px;font-size:.82rem;font-family:inherit;color:var(--text);cursor:pointer;transition:all .15s;}
+.filter-btn.active,.filter-btn:hover{background:#0d0d0d;color:#fff;border-color:#0d0d0d;}
+.history-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+.stat-card .label{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.stat-card .value{font-size:1.5rem;font-weight:700;color:var(--text);}
+.stat-card .sub{font-size:.75rem;color:var(--muted);margin-top:2px;}
+.history-table-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.history-table{width:100%;border-collapse:collapse;}
+.history-table thead th{background:#f9f9f9;padding:12px 18px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);}
+.history-table tbody td{padding:14px 18px;font-size:.87rem;color:var(--text);border-bottom:1px solid var(--border);}
+.history-table tbody tr:last-child td{border-bottom:none;}
+.history-table tbody tr:hover td{background:#f9f9f9;cursor:pointer;}
+.platform-pill{display:inline-flex;align-items:center;gap:5px;background:#f3f4f6;padding:4px 10px;border-radius:20px;font-size:.78rem;font-weight:600;}
+.status-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:600;}
+.status-pill.done{background:#dcfce7;color:#16a34a;}
+.status-pill.failed{background:#fee2e2;color:#dc2626;}
+.status-pill.partial{background:#fef3c7;color:#d97706;}
+.empty-state{text-align:center;padding:60px 24px;}
+.empty-state .icon{font-size:3rem;margin-bottom:12px;}
+.empty-state h3{font-size:1rem;font-weight:700;margin:0 0 6px;}
+.empty-state p{font-size:.85rem;color:var(--muted);}
+.search-row{display:flex;gap:10px;margin-bottom:16px;}
+.search-input{flex:1;padding:9px 14px;border:1px solid var(--border);border-radius:8px;font-size:.87rem;font-family:inherit;outline:none;color:var(--text);}
+.search-input:focus{border-color:#1c4ed8;}
+.export-btn{background:#fff;border:1px solid var(--border);padding:9px 16px;border-radius:8px;font-size:.82rem;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.export-btn:hover{background:#f9f9f9;}
+@media(max-width:640px){.history-stats{grid-template-columns:1fr 1fr;}.history-table thead th:nth-child(4),.history-table tbody td:nth-child(4){display:none;}}
+</style>
+<script src="js/alert.js"></script>
+<script src="js/notifications.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="dash-main">
+    <header class="dash-topbar">
+      <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-right">
+        <a href="dashboard.html" class="topbar-link">Dashboard</a>
+        <div class="topbar-user"><div class="topbar-avatar" id="topbarAvatar">S</div></div>
+      </div>
+    </header>
+    <div class="history-wrap">
+      <div class="history-header">
+        <div><h1>Solve History</h1></div>
+        <div class="history-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="done">Completed</button>
+          <button class="filter-btn" data-filter="failed">Failed</button>
+        </div>
+      </div>
+
+      <div class="history-stats">
+        <div class="stat-card"><div class="label">Total solves</div><div class="value" id="statTotal">0</div><div class="sub">all time</div></div>
+        <div class="stat-card"><div class="label">Successful</div><div class="value" id="statSuccess">0</div><div class="sub">completed</div></div>
+        <div class="stat-card"><div class="label">Time saved</div><div class="value" id="statTime">0h</div><div class="sub">estimated</div></div>
+        <div class="stat-card"><div class="label">This week</div><div class="value" id="statWeek">0</div><div class="sub">solves</div></div>
+      </div>
+
+      <div class="search-row">
+        <input type="text" class="search-input" placeholder="Search by platform or date..." id="histSearch" oninput="renderHistory()"/>
+        <button class="export-btn" onclick="exportHistory()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+      </div>
+
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Date &amp; time</th>
+              <th>Duration</th>
+              <th>Questions</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="icon">📋</div>
+          <h3>No solves yet</h3>
+          <p>Your completed homework solves will appear here. <a href="homework.html" style="color:#1c4ed8;text-decoration:none;">Start solving →</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="user-id-badge" id="userIdBadge" style="display:none;">ID: <span id="userIdText"></span></div>
+  </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+Auth.requireAuth();
+const u = Auth.getUser();
+if(u){document.getElementById('userIdBadge').style.display='flex';document.getElementById('userIdText').textContent=u.id;}
+
+// Load real user history only - no demo data
+const _hu = Auth.getUser();
+const _hk = 'ss_history_' + (_hu ? _hu.id : 'anon');
+let history = JSON.parse(localStorage.getItem(_hk)||'[]');
+
+let currentFilter='all';
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  currentFilter=b.dataset.filter;
+  renderHistory();
+}));
+
+function renderHistory(){
+  const q=document.getElementById('histSearch').value.toLowerCase();
+  let rows=history.filter(h=>{
+    if(currentFilter!=='all'&&h.status!==currentFilter)return false;
+    if(q&&!h.platform.toLowerCase().includes(q)&&!h.date.includes(q))return false;
+    return true;
+  });
+
+  const tbody=document.getElementById('historyTableBody');
+  const empty=document.getElementById('emptyState');
+  tbody.innerHTML='';
+
+  if(rows.length===0){empty.style.display='block';}
+  else{
+    empty.style.display='none';
+    rows.forEach(h=>{
+      const d=new Date(h.date);
+      const dateStr=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+      const timeStr=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+      const statusLabel={done:'Completed',failed:'Failed',partial:'Partial'}[h.status]||h.status;
+      tbody.innerHTML+=`<tr>
+        <td><span class="platform-pill">${h.platform}</span></td>
+        <td>${dateStr} ${timeStr}</td>
+        <td>${h.duration}</td>
+        <td>${h.questions} questions</td>
+        <td><span class="status-pill ${h.status}">${statusLabel}</span></td>
+      </tr>`;
+    });
+  }
+
+  // Stats
+  const done=history.filter(h=>h.status==='done').length;
+  const week=history.filter(h=>(Date.now()-new Date(h.date))<=7*86400000).length;
+  const timeMins=history.filter(h=>h.status==='done').reduce((a,h)=>{const m=parseInt(h.duration);return a+(isNaN(m)?0:m);},0);
+  document.getElementById('statTotal').textContent=history.length;
+  document.getElementById('statSuccess').textContent=done;
+  document.getElementById('statTime').textContent=timeMins>=60?Math.floor(timeMins/60)+'h '+timeMins%60+'m':timeMins+'m';
+  document.getElementById('statWeek').textContent=week;
+}
+
+function exportHistory(){
+  const csv=['Platform,Date,Duration,Questions,Status',...history.map(h=>`${h.platform},${new Date(h.date).toLocaleString('en-GB')},${h.duration},${h.questions},${h.status}`)].join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smartsolve-history.csv';a.click();
+}
+
+renderHistory();
+</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linked Accounts — SmartSolve</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+<script src="js/alert.js"></script>
+<script src="js/notifications.js"></script>
+</head>
+<body>
+<div class="app-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <button class="icon-btn mobile-sidebar-btn" id="sidebarOpen" style="display:none"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5h14v1.5H3V5zm0 4.5h14V11H3V9.5zm0 4.5h14v1.5H3V14z" clip-rule="evenodd"/></svg></button>
+      <div>
+        <div class="topbar-title">Linked Accounts</div>
+        <div class="topbar-sub">Connect the platforms you use &middot; <span id="linkedCount">0</span> of 8 linked</div>
+      </div>
+      <div class="topbar-right">
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="filterAccounts('all')" id="filter-all" style="background:var(--text);color:#fff">All 8</button>
+          <button class="btn btn-secondary btn-sm" onclick="filterAccounts('linked')" id="filter-linked">Linked 0</button>
+          <button class="btn btn-secondary btn-sm" onclick="filterAccounts('available')" id="filter-available">Available 8</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pinGatedContent"><div class="page-content">
+      <div class="accounts-grid" id="accountsGrid">
+        <!-- Sparx Maths -->
+        <div class="account-card" data-platform="sparx-maths" data-linked="false">
+          <div class="account-card-header">
+            <div class="account-logo" style="background:#e8f4fd;color:#1d4ed8;font-size:13px">SM</div>
+            <div><div class="account-name">Sparx Maths</div><div class="account-desc">Maths homework, bookwork checks, working shown</div></div>
+            <span class="account-status status-available">Available</span>
+          </div>
+          <div id="linked-sparx-maths" style="display:none" class="account-linked-info">
+            Linked as: <span id="email-sparx-maths">—</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="openConnect('sparx-maths','Sparx Maths',true)">+ Connect</button>
+            <a href="https://sparxmaths.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit ↗</a>
+          </div>
+        </div>
+        <!-- Sparx Reader -->
+        <div class="account-card" data-platform="sparx-reader" data-linked="false">
+          <div class="account-card-header">
+            <div class="account-logo" style="background:#fdf0e8;color:#ea580c;font-size:13px">SR</div>
+            <div><div class="account-name">Sparx Reader</div><div class="account-desc">Reading tasks, comprehension, SRP targets</div></div>
+            <span class="account-status status-available">Available</span>
+          </div>
+          <div id="linked-sparx-reader" style="display:none" class="account-linked-info">Linked as: <span id="email-sparx-reader">—</span></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="openConnect('sparx-reader','Sparx Reader',false)">+ Connect</button>
+            <a href="https://sparxreader.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit ↗</a>
+          </div>
+        </div>
+        <!-- Sparx Science -->
+        <div class="account-card" data-platform="sparx-science" data-linked="false">
+          <div class="account-card-header">
+            <div class="account-logo" style="background:#f0fdf4;color:#15803d;font-size:13px">SS</div>
+            <div><div class="account-name">Sparx Science</div><div class="account-desc">Science homework with real-time pacing</div></div>
+            <span class="account-status status-available">Available</span>
+          </div>
+          <div id="linked-sparx-science" style="display:none" class="account-linked-info">Linked as: <span id="email-sparx-science">—</span></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="openConnect('sparx-science','Sparx Science',false)">+ Connect</button>
+            <a href="https://sparxscience.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit ↗</a>
+          </div>
+        </div>
+        <!-- Dr Frost -->
+        <div class="account-card" data-platform="dr-frost" data-linked="false">
+          <div class="account-card-header">
+            <div class="account-logo" style="background:#fef9c3;color:#92400e;font-weight:800;font-size:11px">df.</div>
+            <div><div class="account-name">Dr Frost Maths</div><div class="account-desc">Maths practice, key skills, skill checks</div></div>
+            <span class="account-status status-available">Available</span>
+          </div>
+          <div id="linked-dr-frost" style="display:none" class="account-linked-info">Linked as: <span id="email-dr-frost">—</span></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="openConnect('dr-frost','Dr Frost Maths',false)">+ Connect</button>
+            <a href="https://drfrostmaths.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit ↗</a>
+          </div>
+        </div>
+        <!-- Educake -->
+        <div class="account-card" data-platform="educake" data-linked="false">
+          <div class="account-card-header">
+            <div class="account-logo" style="background:#f5f3ff;color:#7c3aed;font-size:13px">EC</div>
+            <div><div class="account-name">Educake</div><div class="account-desc">Science, geography, history quizzes</div></div>
+            <span class="account-status status-available">Available</span>
+          </div>
+          <div id="linked-educake" style="display:none" class="account-linked-info">Linked as: <span id="email-educake">—</span></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="openConnect('educake','Educake',false)">+ Connect</button>
+            <a href="https://educake.co.uk" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit ↗</a>
+          </div>
+        </div>
+        <!-- Seneca -->
+        <div class="account-card" data-platform="seneca" data-linked="false">
+          <div class="account-card-header">
+            <div class="account-logo" style="background:#eef2ff;color:#4f46e5;font-size:13px">SE</div>
+            <div><div class="account-name">Seneca Learning</div><div class="account-desc">Assignments, courses, quick revision</div></div>
+            <span class="account-status status-available">Available</span>
+          </div>
+          <div id="linked-seneca" style="display:none" class="account-linked-info">Linked as: <span id="email-seneca">—</span></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="openConnect('seneca','Seneca',false)">+ Connect</button>
+            <a href="https://app.senecalearning.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit ↗</a>
+          </div>
+        </div>
+        <!-- Bedrock -->
+        <div class="account-card" data-platform="bedrock" data-linked="false">
+          <div class="account-card-header">
+            <div class="account-logo" style="background:#fff7ed;color:#c2410c;font-size:13px">BR</div>
+            <div><div class="account-name">Bedrock Literacy</div><div class="account-desc">Vocabulary, reading, literacy assignments</div></div>
+            <span class="account-status status-available">Available</span>
+          </div>
+          <div id="linked-bedrock" style="display:none" class="account-linked-info">Linked as: <span id="email-bedrock">—</span></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="openConnect('bedrock','Bedrock',false)">+ Connect</button>
+            <a href="https://bedrocklearning.org" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit ↗</a>
+          </div>
+        </div>
+        <!-- Carousel -->
+        <div class="account-card" data-platform="carousel" data-linked="false">
+          <div class="account-card-header">
+            <div class="account-logo" style="background:#ecfeff;color:#0891b2;font-size:13px">CL</div>
+            <div><div class="account-name">Carousel Learning</div><div class="account-desc">Retrieval practice, spaced revision</div></div>
+            <span class="account-status status-available">Available</span>
+          </div>
+          <div id="linked-carousel" style="display:none" class="account-linked-info">Linked as: <span id="email-carousel">—</span></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="openConnect('carousel','Carousel Learning',false)">+ Connect</button>
+            <a href="https://carousel-learning.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="user-id-badge" id="userIdBadge"></div>
+
+<!-- Connect Modal -->
+<div id="connectModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:var(--radius-lg);padding:28px;max-width:420px;width:calc(100% - 48px);box-shadow:var(--shadow-lg)">
+    <h3 style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px" id="modalTitle">Connect platform</h3>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px">Your credentials are encrypted and only used to log in and complete homework.</p>
+    <div id="schoolNameField" style="display:none">
+      <div class="form-group"><label class="form-label">School name</label><input type="text" class="form-input" id="schoolName" placeholder="e.g. Your School Name"></div>
+    </div>
+    <div class="form-group"><label class="form-label">School email</label><input type="email" class="form-input" id="platformEmail" placeholder="your@school.co.uk"></div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="password-field">
+        <input type="password" class="form-input" id="platformPassword" placeholder="Platform password">
+        <button type="button" class="toggle-pw" onclick="togglePwVis('platformPassword',this)">
+          <svg class="eye-open" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+          <svg class="eye-closed" viewBox="0 0 20 20" fill="currentColor" style="display:none"><path fill-rule="evenodd" d="M3.28 2.22a.75.75 0 00-1.06 1.06l14.5 14.5a.75.75 0 101.06-1.06l-1.745-1.745a10.029 10.029 0 003.3-4.38 1.651 1.651 0 000-1.118C19.267 6.236 15.389 3 10 3a9.956 9.956 0 00-4.744 1.194L3.28 2.22zM7.752 6.69l1.092 1.092a2.5 2.5 0 013.374 3.373l1.091 1.091A4 4 0 007.752 6.69zm-3.634-1.63C2.96 6.44 1.827 8.099 1.327 10a10.027 10.027 0 004.908 5.546l1.455-1.455a2.5 2.5 0 01-2.876-2.876L7.073 8.96A4 4 0 004.118 5.06z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Login method</label>
+      <select class="form-select" id="loginMethod">
+        <option value="email">School email + password</option>
+        <option value="google">Google account</option>
+        <option value="microsoft">Microsoft account</option>
+        <option value="wonde">Wonde SSO</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn btn-secondary" style="flex:1;justify-content:center" onclick="closeConnectModal()">Cancel</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="saveAccount()">Save account</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/pin.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+let currentPlatform = '';
+
+function openConnect(platform, name, needsSchool) {
+  currentPlatform = platform;
+  document.getElementById('modalTitle').textContent = 'Connect ' + name;
+  document.getElementById('schoolNameField').style.display = needsSchool ? 'block' : 'none';
+  document.getElementById('platformEmail').value = '';
+  document.getElementById('platformPassword').value = '';
+  const modal = document.getElementById('connectModal');
+  modal.style.display = 'flex';
+}
+
+function closeConnectModal() {
+  document.getElementById('connectModal').style.display = 'none';
+}
+
+function saveAccount() {
+  const email = document.getElementById('platformEmail').value.trim();
+  const pass = document.getElementById('platformPassword').value;
+  if (!email || !pass) { alert('Please fill in email and password.'); return; }
+
+  // Save to user-specific localStorage key (prevents data leaking between accounts)
+  const _u = Auth.getUser();
+  const _key = 'ss_accounts_' + (_u ? _u.id : 'anon');
+  const accounts = JSON.parse(localStorage.getItem(_key) || '{}');
+  accounts[currentPlatform] = { email, method: document.getElementById('loginMethod').value, school: document.getElementById('schoolName').value, linkedAt: new Date().toISOString() };
+  localStorage.setItem(_key, JSON.stringify(accounts));
+
+  // Update UI
+  const card = document.querySelector(`[data-platform="${currentPlatform}"]`);
+  if (card) {
+    card.dataset.linked = 'true';
+    card.querySelector('.account-status').textContent = 'Linked';
+    card.querySelector('.account-status').className = 'account-status status-linked';
+    const linkedDiv = document.getElementById('linked-' + currentPlatform);
+    const emailSpan = document.getElementById('email-' + currentPlatform);
+    if (linkedDiv) linkedDiv.style.display = 'block';
+    if (emailSpan) emailSpan.textContent = email;
+    card.querySelector('button').textContent = 'Edit';
+  }
+
+  updateLinkedCount();
+  closeConnectModal();
+}
+
+function updateLinkedCount() {
+  const count = document.querySelectorAll('[data-linked="true"]').length;
+  const el = document.getElementById('linkedCount');
+  if (el) el.textContent = count;
+}
+
+function filterAccounts(filter) {
+  document.querySelectorAll('#filter-all,#filter-linked,#filter-available').forEach(b => {
+    b.style.background = '';
+    b.style.color = '';
+  });
+  document.getElementById('filter-' + filter).style.background = 'var(--text)';
+  document.getElementById('filter-' + filter).style.color = '#fff';
+
+  document.querySelectorAll('.account-card').forEach(card => {
+    if (filter === 'all') card.style.display = '';
+    else if (filter === 'linked') card.style.display = card.dataset.linked === 'true' ? '' : 'none';
+    else card.style.display = card.dataset.linked !== 'true' ? '' : 'none';
+  });
+}
+
+function togglePwVis(inputId, btn) {
+  const input = document.getElementById(inputId);
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  btn.querySelector('.eye-open').style.display = isHidden ? 'none' : 'block';
+  btn.querySelector('.eye-closed').style.display = isHidden ? 'block' : 'none';
+}
+
+// Load saved accounts on init
+document.addEventListener('DOMContentLoaded', () => {
+  PIN.gate('pinGatedContent');
+  const _cu = Auth.getUser();
+  const _ck = 'ss_accounts_' + (_cu ? _cu.id : 'anon');
+  const accounts = JSON.parse(localStorage.getItem(_ck) || '{}');
+  Object.entries(accounts).forEach(([platform, data]) => {
+    const card = document.querySelector(`[data-platform="${platform}"]`);
+    if (card) {
+      card.dataset.linked = 'true';
+      card.querySelector('.account-status').textContent = 'Linked';
+      card.querySelector('.account-status').className = 'account-status status-linked';
+      const linkedDiv = document.getElementById('linked-' + platform);
+      const emailSpan = document.getElementById('email-' + platform);
+      if (linkedDiv) linkedDiv.style.display = 'block';
+      if (emailSpan) emailSpan.textContent = data.email;
+      card.querySelector('button').textContent = 'Edit';
+    }
+  });
+  updateLinkedCount();
+});
+</script>
+</body>
+</html>

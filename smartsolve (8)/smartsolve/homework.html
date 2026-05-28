@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework — SmartSolve</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+<script src="js/alert.js"></script>
+<script src="js/notifications.js"></script>
+</head>
+<body>
+<div class="app-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <button class="icon-btn mobile-sidebar-btn" id="sidebarOpen" style="display:none">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5h14v1.5H3V5zm0 4.5h14V11H3V9.5zm0 4.5h14v1.5H3V14z" clip-rule="evenodd"/></svg>
+      </button>
+      <div>
+        <div class="topbar-title">Homework</div>
+        <div class="topbar-sub">Link an account and SmartSolve handles the rest</div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-secondary btn-sm" onclick="checkHomework()">
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+          Check homework
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="setFakeTime()">
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+          Set time
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="startSolve()" id="solveBtn">
+          Start solving
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <!-- No account linked banner -->
+      <div id="noAccountBanner" style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px">
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:2px">No account linked</div>
+          <div style="font-size:12px;color:var(--text-muted)">Add your Sparx, Seneca or other school login and your homework shows up here.</div>
+        </div>
+        <a href="logins.html" class="btn btn-primary btn-sm">Link an account</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row" style="margin-bottom:24px">
+        <div class="stat-card">
+          <div class="stat-card-label">Time saved</div>
+          <div class="stat-card-value">0h 0m</div>
+          <div class="stat-card-sub">This month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Accuracy</div>
+          <div class="stat-card-value">—</div>
+          <div class="stat-card-sub">All solves</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Requests used</div>
+          <div class="stat-card-value">0</div>
+          <div class="stat-card-sub">This homework</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Requests left</div>
+          <div class="stat-card-value" id="reqLeft">1</div>
+          <div class="stat-card-sub" id="reqPlan">Free plan</div>
+        </div>
+      </div>
+
+      <!-- Solve progress (hidden until solving) -->
+      <div id="solveProgress" style="display:none;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="font-size:14px;font-weight:600">Solving in progress...</div>
+          <span class="badge badge-blue" id="solvingStatus">Connecting</span>
+        </div>
+        <div style="height:4px;background:var(--border);border-radius:99px;overflow:hidden">
+          <div id="progressBar" style="height:100%;background:#0d0d0d;border-radius:99px;width:0%;transition:width 0.4s ease"></div>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px" id="progressText">Initialising...</div>
+      </div>
+
+      <!-- Homework list -->
+      <div class="homework-section">
+        <div class="hw-section-label" style="display:flex;align-items:center;justify-content:space-between">
+          <span>Due soon / Overdue</span>
+          <span style="font-size:11px;color:var(--text-muted)">0 homeworks</span>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;text-align:center;color:var(--text-muted)">
+          <svg width="32" height="32" viewBox="0 0 20 20" fill="currentColor" style="margin:0 auto 12px;display:block;opacity:0.3"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+          <div style="font-size:14px;font-weight:600;margin-bottom:4px">No upcoming homework</div>
+          <div style="font-size:13px">Everything is done or no accounts are linked yet.</div>
+        </div>
+      </div>
+
+      <!-- Show older -->
+      <div style="border:1px solid var(--border);border-radius:var(--radius);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:#fff" onclick="toggleOlder(this)">
+        <span style="font-size:13px;color:var(--text-muted)">→ Show older homeworks</span>
+        <span class="badge badge-gray">0</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="user-id-badge" id="userIdBadge"></div>
+
+<!-- Fake time modal -->
+<div id="timeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s">
+  <div style="background:#fff;border-radius:var(--radius-lg);padding:28px;max-width:380px;width:calc(100% - 48px);box-shadow:var(--shadow-lg)">
+    <h3 style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px">Set fake time</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px">Override the timestamp SmartSolve uses when submitting answers. Useful for backdating completed homework.</p>
+    <div class="form-group">
+      <label class="form-label">Date &amp; Time</label>
+      <input type="datetime-local" class="form-input" id="fakeTimeInput">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-secondary" style="flex:1;justify-content:center" onclick="closeTimeModal()">Cancel</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="saveFakeTime()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+function checkHomework() {
+  alert('Checking homework requires linked accounts. Visit Linked Accounts to connect your school platforms.');
+}
+
+function setFakeTime() {
+  const modal = document.getElementById('timeModal');
+  modal.style.display = 'flex';
+  setTimeout(() => { modal.style.opacity = '1'; modal.style.pointerEvents = 'all'; }, 10);
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  document.getElementById('fakeTimeInput').value = now.toISOString().slice(0,16);
+}
+
+function closeTimeModal() {
+  const modal = document.getElementById('timeModal');
+  modal.style.opacity = '0';
+  modal.style.pointerEvents = 'none';
+  setTimeout(() => modal.style.display = 'none', 200);
+}
+
+function saveFakeTime() {
+  const val = document.getElementById('fakeTimeInput').value;
+  if (val) {
+    localStorage.setItem('ss_fake_time', val);
+    closeTimeModal();
+  }
+}
+
+function startSolve() {
+  const user = Auth.getUser();
+  const reqLeft = user?.plan === 'premium' ? 4 : 1;
+  const used = parseInt(localStorage.getItem('ss_req_used') || '0');
+  if (used >= reqLeft) {
+    alert(`You've used all ${reqLeft} solve request${reqLeft>1?'s':''} for this homework. ${user?.plan !== 'premium' ? 'Upgrade to Premium for 4 requests per homework.' : ''}`);
+    return;
+  }
+
+  const progress = document.getElementById('solveProgress');
+  const bar = document.getElementById('progressBar');
+  const status = document.getElementById('solvingStatus');
+  const text = document.getElementById('progressText');
+  progress.style.display = 'block';
+
+  const steps = [
+    [10, 'Connecting', 'Connecting to platform...'],
+    [25, 'Logging in', 'Authenticating with school system...'],
+    [45, 'Loading', 'Fetching homework questions...'],
+    [65, 'Solving', 'Processing answers with AI...'],
+    [85, 'Submitting', 'Submitting answers with human-like timing...'],
+    [100, 'Complete', 'Homework completed successfully!'],
+  ];
+  let i = 0;
+  const run = () => {
+    if (i >= steps.length) {
+      status.textContent = 'Complete';
+      status.className = 'badge badge-green';
+      localStorage.setItem('ss_req_used', used + 1);
+      return;
+    }
+    const [pct, label, desc] = steps[i++];
+    bar.style.width = pct + '%';
+    status.textContent = label;
+    text.textContent = desc;
+    if (i < steps.length) setTimeout(run, 800 + Math.random() * 1200);
+    else setTimeout(run, 600);
+  };
+  run();
+}
+
+function toggleOlder() {}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const user = Auth.getUser();
+  if (user) {
+    const isPremium = user.plan === 'premium';
+    document.getElementById('reqLeft').textContent = isPremium ? '4' : '1';
+    document.getElementById('reqPlan').textContent = isPremium ? 'Premium plan' : 'Free plan — upgrade for 4';
+  }
+});
+</script>
+</body>
+</html>

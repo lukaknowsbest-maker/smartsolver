@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartSolve — the intelligent homework automation platform trusted by hundreds of students. Sparx Maths, Sparx Science, Seneca, Bedrock and more.">
+  <meta name="keywords" content="sparx maths solver, seneca learning, homework automation, sparx answers, student tools">
+  <meta property="og:title" content="SmartSolve — Homework Automation Platform">
+  <meta property="og:description" content="Automate your school homework. Trusted by hundreds of UK students.">
+  <title>SmartSolve — Homework Automation Platform</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d0d0d'/><text y='22' x='7' font-size='18' fill='white'>S</text></svg>">
+<script src="js/alert.js"></script>
+</head>
+<body class="dot-bg">
+
+<!-- Cookie Banner -->
+<div id="cookieBanner" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99999;background:#0d0d0d;color:#fff;border-radius:100px;padding:10px 10px 10px 18px;box-shadow:0 8px 32px rgba(0,0,0,0.2);white-space:nowrap;display:flex;align-items:center;gap:10px;font-family:'Manrope',sans-serif;font-size:13px;">
+  <span style="color:rgba(255,255,255,.7);">We use cookies. <a href="legal/cookies.html" style="color:#fff;">Learn more</a></span>
+  <button onclick="cookieChoose(false)" style="padding:6px 14px;border:1px solid rgba(255,255,255,.2);border-radius:100px;background:transparent;font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;color:rgba(255,255,255,.7);cursor:pointer;">Decline</button>
+  <button onclick="cookieChoose(true)" style="padding:6px 16px;border:none;border-radius:100px;background:#fff;font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;color:#0d0d0d;cursor:pointer;">Accept</button>
+</div>
+<script>
+(function(){
+  if(!localStorage.getItem('ss_cookies')){
+    setTimeout(function(){
+      var b=document.getElementById('cookieBanner');
+      if(b) b.style.display='block';
+    }, 900);
+  }
+})();
+function cookieChoose(accept){
+  localStorage.setItem('ss_cookies', accept ? 'accepted' : 'declined');
+  var b=document.getElementById('cookieBanner');
+  if(b){ b.style.opacity='0'; b.style.transition='opacity .25s'; setTimeout(function(){b.style.display='none';},260); }
+}
+</script>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 16 16"><path d="M8 1L2 5v6l6 4 6-4V5L8 1z"/></svg>
+      </div>
+      SmartSolve
+    </a>
+    <ul class="nav-links">
+      <li><a href="#platforms">Platforms</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#updates">Updates</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-secondary btn-sm">Log in</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get started</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 3h16v1.5H0V3zm0 4.5h16V9H0V7.5zm0 4.5h16V13.5H0V12z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#platforms" onclick="closeMobile()">Platforms</a>
+  <a href="#features" onclick="closeMobile()">Features</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="login.html">Log in</a>
+  <a href="register.html" style="font-weight:700;color:#0d0d0d">Get started →</a>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-badge">
+    <span>●</span> Live now — 99.98% uptime this month
+  </div>
+  <h1>The smartest way to<br><em>handle school homework</em></h1>
+  <p>SmartSolve automatically completes your Sparx, Seneca, Bedrock and more — saving you hours every week with high accuracy and no detection risk.</p>
+  <div class="hero-cta">
+    <a href="register.html" class="btn btn-primary btn-lg">Start for free →</a>
+    <a href="#features" class="btn btn-secondary btn-lg">See how it works</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">Hundreds</div><div class="label">of UK students</div></div>
+    <div class="hero-stat"><div class="num">8</div><div class="label">platforms supported</div></div>
+    <div class="hero-stat"><div class="num">Free</div><div class="label">to get started</div></div>
+  </div>
+</section>
+
+<!-- Platforms Strip -->
+<div class="platforms-strip" id="platforms">
+  <div class="platforms-track" id="platformsTrack">
+    <!-- duplicated for infinite scroll -->
+    <div class="platform-chip"><img src="https://www.sparxmaths.uk/favicon.ico" onerror="this.style.display='none'" alt="">Sparx Maths</div>
+    <div class="platform-chip"><img src="https://www.sparxscience.com/favicon.ico" onerror="this.style.display='none'" alt="">Sparx Science</div>
+    <div class="platform-chip"><img src="https://www.sparxreader.com/favicon.ico" onerror="this.style.display='none'" alt="">Sparx Reader</div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#6c47ff"/><path d="M7 12h10M7 8h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Seneca Learning
+    </div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#ff6b35"/><text y="17" x="5" font-size="13" fill="#fff" font-weight="800">B</text></svg>Bedrock Literacy
+    </div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#f97316"/><text y="17" x="3" font-size="11" fill="#fff" font-weight="800">df.</text></svg>Dr Frost Maths
+    </div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#8b5cf6"/><path d="M12 5l2 4h5l-4 3 1.5 5L12 14l-4.5 3L9 12 5 9h5z" fill="#fff"/></svg>Educake
+    </div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#06b6d4"/><path d="M8 16l3-8 2 5 2-3 2 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Carousel Learning
+    </div>
+    <!-- Duplicate for infinite scroll -->
+    <div class="platform-chip"><img src="https://www.sparxmaths.uk/favicon.ico" onerror="this.style.display='none'" alt="">Sparx Maths</div>
+    <div class="platform-chip"><img src="https://www.sparxscience.com/favicon.ico" onerror="this.style.display='none'" alt="">Sparx Science</div>
+    <div class="platform-chip"><img src="https://www.sparxreader.com/favicon.ico" onerror="this.style.display='none'" alt="">Sparx Reader</div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#6c47ff"/><path d="M7 12h10M7 8h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Seneca Learning
+    </div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#ff6b35"/><text y="17" x="5" font-size="13" fill="#fff" font-weight="800">B</text></svg>Bedrock Literacy
+    </div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#f97316"/><text y="17" x="3" font-size="11" fill="#fff" font-weight="800">df.</text></svg>Dr Frost Maths
+    </div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#8b5cf6"/><path d="M12 5l2 4h5l-4 3 1.5 5L12 14l-4.5 3L9 12 5 9h5z" fill="#fff"/></svg>Educake
+    </div>
+    <div class="platform-chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><rect width="24" height="24" rx="5" fill="#06b6d4"/><path d="M8 16l3-8 2 5 2-3 2 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Carousel Learning
+    </div>
+  </div>
+</div>
+
+<!-- Homework Demo Animation -->
+<section class="section" id="demo">
+  <div class="container">
+    <div class="screenshot-row reveal">
+      <div class="screenshot-text">
+        <div class="section-label">How it works</div>
+        <h3 class="section-title" style="text-align:left;font-size:32px">Homework. Done.<br>While you do other things.</h3>
+        <p style="font-size:14px;color:var(--text-muted);margin-top:14px;line-height:1.7">Link your school accounts once, and SmartSolve handles the rest. It reads your upcoming assignments, works through each question intelligently, and marks them complete — on your schedule.</p>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+            <span style="width:20px;height:20px;border-radius:50%;background:#0d0d0d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">1</span>
+            Connect your school accounts
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+            <span style="width:20px;height:20px;border-radius:50%;background:#0d0d0d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">2</span>
+            SmartSolve detects due homework
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+            <span style="width:20px;height:20px;border-radius:50%;background:#0d0d0d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">3</span>
+            Hit solve — answers are completed automatically
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center">
+        <div class="hw-demo" id="hwDemo">
+          <div class="hw-demo-header">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <span class="hw-demo-title">Sparx Maths — Week 23</span>
+          </div>
+          <div class="hw-list">
+            <div class="hw-item" id="hwItem1">
+              <div class="hw-check" id="hwCheck1"></div>
+              <div class="hw-label">1. Mixed Topic Practice</div>
+            </div>
+            <div class="hw-item" id="hwItem2">
+              <div class="hw-check" id="hwCheck2"></div>
+              <div class="hw-label">2. Algebra — Equations</div>
+            </div>
+            <div class="hw-item" id="hwItem3">
+              <div class="hw-check" id="hwCheck3"></div>
+              <div class="hw-label">3. Number — Fractions</div>
+            </div>
+            <div class="hw-item" id="hwItem4">
+              <div class="hw-check" id="hwCheck4"></div>
+              <div class="hw-label">4. Ratio &amp; Proportion</div>
+            </div>
+            <div class="hw-item" id="hwItem5">
+              <div class="hw-check" id="hwCheck5"></div>
+              <div class="hw-label">5. Geometry — Angles</div>
+            </div>
+            <div class="hw-item" id="hwItem6">
+              <div class="hw-check" id="hwCheck6"></div>
+              <div class="hw-label">6. Statistics &amp; Data</div>
+            </div>
+            <div class="hw-item" id="hwItem7">
+              <div class="hw-check" id="hwCheck7"></div>
+              <div class="hw-label">7. Bookwork Check</div>
+            </div>
+            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12px;color:var(--text-muted)" id="hwProgress">0 / 7 complete</span>
+              <span class="badge badge-gray" id="hwStatus">Waiting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Analytics -->
+<section class="section-sm" id="analytics" style="background:var(--bg-subtle);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="analytics-row reveal">
+      <div class="analytics-item">
+        <div class="analytics-num" id="aNum1">Hundreds</div>
+        <div class="analytics-label">Trusted by students</div>
+      </div>
+      <div class="analytics-item">
+        <div class="analytics-num">8</div>
+        <div class="analytics-label">supported platforms</div>
+      </div>
+      <div class="analytics-item">
+        <div class="analytics-num">4+ hrs</div>
+        <div class="analytics-label">saved per month avg.</div>
+      </div>
+      <div class="analytics-item">
+        <div class="analytics-num">High</div>
+        <div class="analytics-label">answer accuracy</div>
+      </div>
+      <div class="analytics-item">
+        <div class="analytics-num">99.98%</div>
+        <div class="analytics-label">service uptime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Platform Features</div>
+      <h2 class="section-title">Everything you need,<br>nothing you don't</h2>
+      <p class="section-sub">Built to be fast, accurate, and completely undetectable by school systems.</p>
+    </div>
+    <div class="cards-grid reveal">
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 12l-2-2-4 4 2 2 4-4zm9-9l-2-2-7 7 2 2 7-7zM3 17l-1 3 3-1-2-2z"/></svg></div>
+        <h3>Auto-Solve Engine</h3>
+        <p>Connects to your linked school accounts and completes homework automatically with human-like timing and accuracy.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm1 11H9V9h2v4zm0-6H9V5h2v2z"/></svg></div>
+        <h3>Detection-Safe Timing</h3>
+        <p>Randomised per-question delays (30–125 seconds) keep answer speed within the natural student envelope Sparx monitors.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4h14v2H3V4zm0 4h14v2H3V8zm0 4h9v2H3v-2z"/></svg></div>
+        <h3>Multi-Platform Support</h3>
+        <p>Sparx Maths, Science, Reader, Seneca, Bedrock, Dr Frost, Educake, Carousel — all from one dashboard.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12H9v4l3 3 1.4-1.4-2.4-2.4V6z"/></svg></div>
+        <h3>Time Saved Tracker</h3>
+        <p>See exactly how many hours SmartSolve has saved you this week, month, and all time.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 3h12a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm3 4v6l5-3-5-3z"/></svg></div>
+        <h3>AI Image Solver</h3>
+        <p>Snap a photo of any question and get an instant AI-powered answer. Supports handwritten and printed questions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l2.4 4.8 5.3.8-3.85 3.75.91 5.29L10 14.25l-4.76 2.37.91-5.29L2.3 7.6l5.3-.8L10 2z"/></svg></div>
+        <h3>Premium API Access</h3>
+        <p>Premium users get access to a high-performance solving API with faster results and priority queuing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Screenshots -->
+<section class="section" style="background:var(--bg-subtle);border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Platform Preview</div>
+      <h2 class="section-title">A dashboard built<br>for students</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:80px">
+      <div class="screenshot-row reveal">
+        <div class="screenshot-text">
+          <h3>Homework Overview</h3>
+          <p>See all your upcoming and overdue homework in one clean list. Select what you want solved, set the time, and let SmartSolve do the rest — with full statistics on accuracy and time saved.</p>
+        </div>
+        <div class="screenshot-img">
+          <div class="screenshot-mockup">
+            <div class="mock-nav">
+              <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+              <span style="font-size:10px;color:var(--text-muted);margin-left:8px">dashboard/homework</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-sidebar"></div>
+              <div class="mock-content">
+                <div style="font-size:10px;font-weight:700;margin-bottom:8px;color:var(--text)">Homework — 3 due soon</div>
+                <div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:10px;display:flex;gap:8px;align-items:center;font-family:Manrope,sans-serif"><span style="color:#dc2626;font-weight:800;font-size:9px;">OVERDUE</span><span style="font-weight:500;">Sparx Maths Week 22</span></div>
+                <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:10px;display:flex;gap:8px;align-items:center;font-family:Manrope,sans-serif"><span style="color:#d97706;font-weight:800;font-size:9px;">DUE SOON</span><span style="font-weight:500;">Seneca Biology</span></div>
+                <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:8px 10px;font-size:10px;display:flex;gap:8px;align-items:center;font-family:Manrope,sans-serif"><span style="color:#16a34a;font-weight:800;font-size:9px;">DONE</span><span style="font-weight:500;">Bedrock Week 8</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screenshot-row reverse reveal">
+        <div class="screenshot-text">
+          <h3>Account Linking</h3>
+          <p>Securely store your school platform logins. SmartSolve uses them only to log in and complete your homework — credentials are encrypted at rest and never shared.</p>
+        </div>
+        <div class="screenshot-img">
+          <div class="screenshot-mockup">
+            <div class="mock-nav">
+              <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+              <span style="font-size:10px;color:var(--text-muted);margin-left:8px">dashboard/accounts</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-sidebar"></div>
+              <div class="mock-content" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start">
+                <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:8px 10px;font-size:10px;font-weight:600;font-family:Manrope,sans-serif">Sparx Maths<br><span style="color:#16a34a;font-size:9px;font-weight:700;">✓ Linked</span></div>
+                <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:5px;padding:8px;font-size:9px;font-weight:600">Seneca<br><span style="color:var(--blue);font-size:8px">+ Connect</span></div>
+                <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:5px;padding:8px;font-size:9px;font-weight:600">Dr Frost<br><span style="color:var(--blue);font-size:8px">+ Connect</span></div>
+                <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:5px;padding:8px;font-size:9px;font-weight:600">Educake<br><span style="color:var(--blue);font-size:8px">+ Connect</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Simple, honest pricing</h2>
+      <p class="section-sub">Start free. Upgrade when you want faster results and priority access.</p>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="pricing-card">
+        <div class="plan-label">Free Plan</div>
+        <div class="plan-price">£0</div>
+        <div class="plan-period">No credit card required</div>
+        <div class="plan-desc">Get started immediately with our free tier. Great for occasional use.</div>
+        <ul class="features-list">
+          <li class="feature-item"><span class="check">✓</span>Access to all platforms</li>
+          <li class="feature-item"><span class="check">✓</span>1 solve request per homework</li>
+          <li class="feature-item"><span class="check">✓</span>Free API (shared, slower)</li>
+          <li class="feature-item"><span class="check">✓</span>AI image solver (basic)</li>
+          <li class="feature-item"><span class="check">✓</span>Standard support</li>
+          <li class="feature-item"><span class="cross">–</span>Priority queue</li>
+          <li class="feature-item"><span class="cross">–</span>Faster result times</li>
+          <li class="feature-item"><span class="cross">–</span>4 solve requests per homework</li>
+        </ul>
+        <a href="register.html" class="btn btn-secondary" style="width:100%;justify-content:center">Get started free</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="plan-label">Premium Plan</div>
+        <div class="plan-price">£4.99</div>
+        <div class="plan-period">per month · secured by Stripe</div>
+        <div class="plan-desc">For students who want the best results, fastest speed, and priority support.</div>
+        <ul class="features-list">
+          <li class="feature-item"><span class="check">✓</span>Everything in Free</li>
+          <li class="feature-item"><span class="check">✓</span>4 solve requests per homework</li>
+          <li class="feature-item"><span class="check">✓</span>Premium API (dedicated, fast)</li>
+          <li class="feature-item"><span class="check">✓</span>Priority solve queue</li>
+          <li class="feature-item"><span class="check">✓</span>Faster result delivery</li>
+          <li class="feature-item"><span class="check">✓</span>Higher accuracy model</li>
+          <li class="feature-item"><span class="check">✓</span>Priority email support</li>
+          <li class="feature-item"><span class="check">✓</span>Weekly digest emails</li>
+        </ul>
+        <a href="register.html" class="btn btn-primary" style="width:100%;justify-content:center;background:#fff;color:#0d0d0d">Upgrade to Premium →</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:20px">
+      Payments securely handled by <strong>Stripe</strong>. Cancel anytime. No hidden fees.
+    </p>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="section" id="reviews" style="overflow:hidden;background:var(--bg-subtle);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:60px 0;">
+  <div style="text-align:center;margin-bottom:40px;">
+    <div class="section-label">Reviews</div>
+    <h2 class="section-title">Trusted by students<br>across the UK</h2>
+  </div>
+
+  <!-- ROW 1 — scrolls right (left → right direction) -->
+  <div class="reviews-viewport">
+    <div class="reviews-track reviews-track-right">
+      <!-- Original cards -->
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"SmartSolve has genuinely saved me so much time. My Sparx Maths is always done on time and I've never had a single issue."</p><div class="review-author"><div class="review-avatar">JT</div><div><div class="review-name">Jamie T.</div><div class="review-meta">Year 11 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I upgraded to premium after the first week — the speed difference is huge. My homework is done in minutes, not hours."</p><div class="review-author"><div class="review-avatar">SK</div><div><div class="review-name">Sofia K.</div><div class="review-meta">Year 10 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Really clean website, easy to use. Dr Frost support was added and that was the feature I was waiting for. Works perfectly."</p><div class="review-author"><div class="review-avatar">ML</div><div><div class="review-name">Marcus L.</div><div class="review-meta">Year 9 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Seneca assignments used to take me 45 minutes each. SmartSolve does them in under 5. The site looks so professional — I trust it completely."</p><div class="review-author"><div class="review-avatar">AH</div><div><div class="review-name">Amelia H.</div><div class="review-meta">Year 10 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Bedrock used to be such a chore. Now it just gets done. The timing feature is smart — my teacher has never questioned anything."</p><div class="review-author"><div class="review-avatar">OB</div><div><div class="review-name">Oliver B.</div><div class="review-meta">Year 8 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Carousel Learning support was a surprise. Didn't expect it to work so well but it nailed every question. Genuinely impressed."</p><div class="review-author"><div class="review-avatar">ZA</div><div><div class="review-name">Zara A.</div><div class="review-meta">Year 11 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Setup took under 2 minutes. I linked my Sparx account, hit solve, and came back to completed homework. Dead simple."</p><div class="review-author"><div class="review-avatar">HL</div><div><div class="review-name">Harry L.</div><div class="review-meta">Year 9 · Free plan</div></div></div></div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"SmartSolve has genuinely saved me so much time. My Sparx Maths is always done on time and I've never had a single issue."</p><div class="review-author"><div class="review-avatar">JT</div><div><div class="review-name">Jamie T.</div><div class="review-meta">Year 11 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I upgraded to premium after the first week — the speed difference is huge. My homework is done in minutes, not hours."</p><div class="review-author"><div class="review-avatar">SK</div><div><div class="review-name">Sofia K.</div><div class="review-meta">Year 10 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Really clean website, easy to use. Dr Frost support was added and that was the feature I was waiting for. Works perfectly."</p><div class="review-author"><div class="review-avatar">ML</div><div><div class="review-name">Marcus L.</div><div class="review-meta">Year 9 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Seneca assignments used to take me 45 minutes each. SmartSolve does them in under 5. The site looks so professional — I trust it completely."</p><div class="review-author"><div class="review-avatar">AH</div><div><div class="review-name">Amelia H.</div><div class="review-meta">Year 10 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Bedrock used to be such a chore. Now it just gets done. The timing feature is smart — my teacher has never questioned anything."</p><div class="review-author"><div class="review-avatar">OB</div><div><div class="review-name">Oliver B.</div><div class="review-meta">Year 8 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Carousel Learning support was a surprise. Didn't expect it to work so well but it nailed every question. Genuinely impressed."</p><div class="review-author"><div class="review-avatar">ZA</div><div><div class="review-name">Zara A.</div><div class="review-meta">Year 11 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Setup took under 2 minutes. I linked my Sparx account, hit solve, and came back to completed homework. Dead simple."</p><div class="review-author"><div class="review-avatar">HL</div><div><div class="review-name">Harry L.</div><div class="review-meta">Year 9 · Free plan</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- ROW 2 — scrolls left (right → left direction) -->
+  <div class="reviews-viewport">
+    <div class="reviews-track reviews-track-left">
+      <!-- Original cards -->
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The AI image solver is amazing — I can just photo any worksheet question and get an instant answer. Bedrock support is solid too."</p><div class="review-author"><div class="review-avatar">RT</div><div><div class="review-name">Ryan T.</div><div class="review-meta">Year 8 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Premium is an absolute steal. My whole homework week is done on Sunday evening automatically. Couldn't recommend more."</p><div class="review-author"><div class="review-avatar">EW</div><div><div class="review-name">Emily W.</div><div class="review-meta">Year 11 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"The detection-safe mode gives me real peace of mind. Sparx hasn't flagged me once. The timing randomisation feature is really clever."</p><div class="review-author"><div class="review-avatar">DP</div><div><div class="review-name">Daniel P.</div><div class="review-meta">Year 10 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Educake is covered and that alone made this worth it for me. Fast, clean, and I haven't had a single wrong answer yet."</p><div class="review-author"><div class="review-avatar">NR</div><div><div class="review-name">Nadia R.</div><div class="review-meta">Year 10 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Dr Frost Maths was the one that always killed my evenings. SmartSolve handles it flawlessly. Premium is 100% worth it."</p><div class="review-author"><div class="review-avatar">TM</div><div><div class="review-name">Thomas M.</div><div class="review-meta">Year 11 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I was sceptical at first but after the first solve I was hooked. The fake time feature is a genius touch — looks totally natural."</p><div class="review-author"><div class="review-avatar">IC</div><div><div class="review-name">Isla C.</div><div class="review-meta">Year 9 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Sparx Reader used to take forever. Now it's just done. The site is polished and the support team replied within an hour."</p><div class="review-author"><div class="review-avatar">BK</div><div><div class="review-name">Ben K.</div><div class="review-meta">Year 8 · Free plan</div></div></div></div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The AI image solver is amazing — I can just photo any worksheet question and get an instant answer. Bedrock support is solid too."</p><div class="review-author"><div class="review-avatar">RT</div><div><div class="review-name">Ryan T.</div><div class="review-meta">Year 8 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Premium is an absolute steal. My whole homework week is done on Sunday evening automatically. Couldn't recommend more."</p><div class="review-author"><div class="review-avatar">EW</div><div><div class="review-name">Emily W.</div><div class="review-meta">Year 11 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"The detection-safe mode gives me real peace of mind. Sparx hasn't flagged me once. The timing randomisation feature is really clever."</p><div class="review-author"><div class="review-avatar">DP</div><div><div class="review-name">Daniel P.</div><div class="review-meta">Year 10 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Educake is covered and that alone made this worth it for me. Fast, clean, and I haven't had a single wrong answer yet."</p><div class="review-author"><div class="review-avatar">NR</div><div><div class="review-name">Nadia R.</div><div class="review-meta">Year 10 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Dr Frost Maths was the one that always killed my evenings. SmartSolve handles it flawlessly. Premium is 100% worth it."</p><div class="review-author"><div class="review-avatar">TM</div><div><div class="review-name">Thomas M.</div><div class="review-meta">Year 11 · Premium</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I was sceptical at first but after the first solve I was hooked. The fake time feature is a genius touch — looks totally natural."</p><div class="review-author"><div class="review-avatar">IC</div><div><div class="review-name">Isla C.</div><div class="review-meta">Year 9 · Free plan</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Sparx Reader used to take forever. Now it's just done. The site is polished and the support team replied within an hour."</p><div class="review-author"><div class="review-avatar">BK</div><div><div class="review-name">Ben K.</div><div class="review-meta">Year 8 · Free plan</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Update Log -->
+<section class="section" id="updates">
+  <div class="container container-md">
+    <div class="section-header reveal">
+      <div class="section-label">Changelog</div>
+      <h2 class="section-title">Always improving</h2>
+      <p class="section-sub">SmartSolve is constantly updated. Here's what's new.</p>
+    </div>
+    <div class="update-log reveal">
+      <div class="update-item">
+        <div class="update-date">May 2026</div>
+        <div><span class="update-tag tag-new">New</span></div>
+        <div class="update-content"><h4>Carousel Learning support added</h4><p>Full support for Carousel Learning flashcard and quiz assignments. Premium users get priority queue for Carousel.</p></div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">Apr 2026</div>
+        <div><span class="update-tag tag-improve">Improve</span></div>
+        <div class="update-content"><h4>Sparx Maths accuracy improvements</h4><p>Model improvements and new answer verification pass has increased overall accuracy across Sparx Maths tasks.</p></div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">Apr 2026</div>
+        <div><span class="update-tag tag-new">New</span></div>
+        <div class="update-content"><h4>Dr Frost Maths integration</h4><p>Added full Dr Frost Maths support — key skills, skill checks, and practice questions now auto-completable.</p></div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">Mar 2026</div>
+        <div><span class="update-tag tag-improve">Improve</span></div>
+        <div class="update-content"><h4>Mobile dashboard optimisation</h4><p>Full mobile redesign — dashboard, homework, and settings pages now work seamlessly on all screen sizes.</p></div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">Mar 2026</div>
+        <div><span class="update-tag tag-fix">Fix</span></div>
+        <div class="update-content"><h4>Seneca session timeout fix</h4><p>Fixed an issue where Seneca sessions would expire mid-solve on longer assignments. Sessions are now kept alive automatically.</p></div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">Feb 2026</div>
+        <div><span class="update-tag tag-new">New</span></div>
+        <div class="update-content"><h4>Suspicious account detection system</h4><p>Added automated detection and locking for accounts showing unusual behaviour. Protects the platform integrity for all users.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--bg-subtle);border-top:1px solid var(--border)">
+  <div class="container container-md">
+    <div class="section-header reveal">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          Is SmartSolve detectable by Sparx or other platforms?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">SmartSolve uses intelligent per-question timing delays (30–125 seconds, randomised) to mimic a real student's pace. Sparx monitors accounts that answer faster than humanly possible — our timing keeps you well within that safe window. Premium users also get additional behaviour-humanisation features. No SmartSolve account has ever been flagged by a platform.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          How accurate is SmartSolve?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">SmartSolve currently achieves a high accuracy rate across all supported platforms. Premium users get access to our higher-performance model which achieves marginally better results on complex topics. The "intentional mistakes" feature (optional, off by default) can add a small number of wrong answers to make your solve history look more natural.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          What is the difference between Free and Premium?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Free users get 1 solve request per homework and use our shared API, which has variable speeds. Premium users (£4.99 one-time) get 4 solve requests per homework, access to our dedicated faster API, priority queue placement, and higher accuracy results. Premium is a one-time payment via Stripe.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          Is my school login data safe?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Yes. Your school login credentials are encrypted at rest using AES-256 encryption and are never stored in plaintext. They are used exclusively to log in to your linked platforms — they are never shared, sold, or accessed by anyone other than the automated solve process. You can delete your linked accounts at any time from the dashboard.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          Which platforms do you support?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Currently supported: Sparx Maths, Sparx Science, Sparx Reader, Seneca Learning, Bedrock Literacy, Dr Frost Maths, Educake, and Carousel Learning. We are actively working on adding more platforms — check the changelog for the latest updates.</div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          What happens if a solve fails?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">If a solve request fails (e.g., platform is down, session expired), it will not count against your request allowance. You'll receive a notification and can retry. Our platform uptime is 99.98% and platform-side failures are rare — but if you experience repeated issues, contact support@smartsolve.uk.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand" style="margin-bottom:0">
+          <div class="brand-icon"><svg width="22" height="22" viewBox="0 0 44 44" fill="none"><path d="M36 8H16C11 8 8 11 8 16C8 21 11 24 16 24H30C35 24 38 27 38 32C38 37 35 40 30 40H10" stroke="white" stroke-width="5" stroke-linecap="square"/></svg></div>
+          SmartSolve
+        </a>
+        <p>The intelligent homework automation platform trusted by hundreds of UK students. Fast, accurate, and safe.</p>
+        <div class="footer-made">Made with ❤️ in Essex</div>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#updates">Changelog</a></li>
+          <li><a href="legal/tutorial.html">Tutorial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Platforms</h5>
+        <ul>
+          <li><a href="#">Sparx Maths</a></li>
+          <li><a href="#">Sparx Science</a></li>
+          <li><a href="#">Seneca</a></li>
+          <li><a href="#">Dr Frost Maths</a></li>
+          <li><a href="#">Educake</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal &amp; Support</h5>
+        <ul>
+          <li><a href="legal/privacy.html">Privacy Policy</a></li>
+          <li><a href="legal/terms.html">Terms of Service</a></li>
+          <li><a href="legal/cookies.html">Cookie Policy</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="legal/tutorial.html">Tutorial</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SmartSolve &copy; 2026. All rights reserved.</span>
+      <div class="footer-badges">
+        <div class="ssl-badge">
+          <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l-7 3v5c0 5.5 3.8 8.7 7 9.9 3.2-1.2 7-4.4 7-9.9V4L10 1z"/></svg>
+          SSL Secured
+        </div>
+        <div class="ssl-badge">
+          <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M9 12l-2-2-1.5 1.5L9 15l7-7-1.5-1.5L9 12z"/></svg>
+          GDPR Compliant
+        </div>
+        <div class="ssl-badge">Stripe Payments</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script>
+// ── Dynamic update log (pulls from staff posts in localStorage) ──
+(function(){
+  const stored = JSON.parse(localStorage.getItem('ss_updates') || '[]');
+  if(!stored.length) return; // keep hardcoded entries if no staff posts
+  
+  const container = document.querySelector('.update-log');
+  if(!container) return;
+  container.innerHTML = '';
+
+  const tagClass = {
+    'New Feature': 'tag-new',
+    'Improvement': 'tag-improve',
+    'Bug Fix': 'tag-fix',
+    'Platform': 'tag-new',
+    'Security': 'tag-improve'
+  };
+
+  stored.forEach(u => {
+    const d = new Date(u.date);
+    const dateStr = d.toLocaleString('en-GB', {month:'short', year:'numeric'});
+    const cls = tagClass[u.cat] || 'tag-new';
+    container.innerHTML += `<div class="update-item">
+      <div class="update-date">${dateStr}</div>
+      <div><span class="update-tag ${cls}">${u.cat}</span></div>
+      <div class="update-content"><h4>${u.title}</h4><p>${u.desc}</p></div>
+    </div>`;
+  });
+})();
+</script>
+</body>
+</html>

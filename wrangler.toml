@@ -1,0 +1,24 @@
+# ============================================================
+# SmartSolve — wrangler.toml
+# Cloudflare Workers + D1 configuration
+#
+# BEFORE DEPLOYING:
+# Replace PASTE_YOUR_D1_DATABASE_ID_HERE with your actual D1
+# database ID from: Cloudflare Dashboard → D1 → smartsolve
+# ============================================================
+
+name = "smartsolver"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Serve all static HTML/CSS/JS files automatically
+[assets]
+directory = "."
+not_found_handling = "single-page-application"
+
+# D1 Database binding
+# Variable name must stay as "DB" — the worker.js uses env.DB
+[[d1_databases]]
+binding = "DB"
+database_name = "smartsolve"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contact Support — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/dashboard.css"/>
+<style>
+.contact-wrap{max-width:700px;margin:0 auto;padding:40px 24px 80px;}
+.contact-header{margin-bottom:28px;}
+.contact-header h1{font-size:1.75rem;font-weight:700;color:var(--text);margin:0 0 4px;}
+.contact-header p{font-size:.9rem;color:var(--muted);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.contact-info-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;gap:12px;align-items:flex-start;}
+.contact-icon{width:40px;height:40px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.contact-card-info strong{display:block;font-size:.87rem;font-weight:700;color:var(--text);}
+.contact-card-info span{font-size:.8rem;color:var(--muted);}
+.contact-card-info a{font-size:.8rem;color:#1c4ed8;text-decoration:none;}
+.form-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;}
+.form-row{margin-bottom:20px;}
+.form-row label{display:block;font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:6px;}
+.form-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:.9rem;font-family:inherit;color:var(--text);background:#fff;outline:none;transition:border .15s;box-sizing:border-box;}
+.form-input:focus{border-color:#1c4ed8;}
+.form-select{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:.9rem;font-family:inherit;color:var(--text);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;outline:none;cursor:pointer;box-sizing:border-box;}
+.form-select:focus{border-color:#1c4ed8;}
+.form-textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:.9rem;font-family:inherit;color:var(--text);resize:vertical;min-height:140px;outline:none;transition:border .15s;box-sizing:border-box;}
+.form-textarea:focus{border-color:#1c4ed8;}
+.char-count{font-size:.75rem;color:var(--muted);text-align:right;margin-top:4px;}
+.btn-submit{background:#0d0d0d;color:#fff;border:none;padding:13px 32px;border-radius:10px;font-size:.9rem;font-family:inherit;font-weight:600;cursor:pointer;width:100%;transition:background .15s;}
+.btn-submit:hover{background:#1c1c1c;}
+.success-banner{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:24px;text-align:center;display:none;}
+.success-banner svg{display:block;margin:0 auto 12px;}
+.success-banner h3{font-size:1rem;font-weight:700;margin:0 0 6px;color:#15803d;}
+.success-banner p{font-size:.85rem;color:#166534;margin:0;}
+.form-row-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.priority-badge{display:inline-flex;align-items:center;gap:4px;background:#fef3c7;color:#d97706;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;margin-left:8px;}
+@media(max-width:600px){.contact-grid{grid-template-columns:1fr;}.form-row-grid{grid-template-columns:1fr;}}
+</style>
+<script src="js/alert.js"></script>
+<script src="js/notifications.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="dash-main">
+    <header class="dash-topbar">
+      <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-right">
+        <a href="dashboard.html" class="topbar-link">Dashboard</a>
+        <div class="topbar-user"><div class="topbar-avatar" id="topbarAvatar">S</div></div>
+      </div>
+    </header>
+    <div class="contact-wrap">
+      <div class="contact-header">
+        <h1>Contact Support</h1>
+        <p>We usually respond within a few hours. Premium members get priority replies. <span class="priority-badge">⚡ Premium priority</span></p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <div class="contact-icon">📧</div>
+          <div class="contact-card-info">
+            <strong>Email</strong>
+            <span>Direct email support</span>
+            <a href="mailto:support@smartsolve.uk">support@smartsolve.uk</a>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon">⏱️</div>
+          <div class="contact-card-info">
+            <strong>Response time</strong>
+            <span>Free: within 24 hours</span>
+            <span style="color:#d97706;font-weight:600;">Premium: within 2 hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" id="contactForm">
+        <div class="form-row-grid">
+          <div class="form-row">
+            <label>Your name</label>
+            <input type="text" class="form-input" id="contactName" placeholder="e.g. Alex Johnson"/>
+          </div>
+          <div class="form-row">
+            <label>Email address</label>
+            <input type="email" class="form-input" id="contactEmail" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Category</label>
+          <select class="form-select" id="contactCategory">
+            <option value="">Select a category</option>
+            <option>Solve not working</option>
+            <option>Login / account issue</option>
+            <option>Platform not detected</option>
+            <option>Billing / payment</option>
+            <option>Account locked</option>
+            <option>Incorrect answer given</option>
+            <option>Fake time feature</option>
+            <option>Feature request</option>
+            <option>Bug report</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Subject</label>
+          <input type="text" class="form-input" id="contactSubject" placeholder="Brief description of your issue"/>
+        </div>
+        <div class="form-row">
+          <label>Message</label>
+          <textarea class="form-textarea" id="contactMessage" placeholder="Please describe your issue in as much detail as possible. Include your platform (e.g. Sparx Maths), what you expected to happen, and what actually happened." oninput="updateChar(this)"></textarea>
+          <div class="char-count"><span id="charCount">0</span> / 2000</div>
+        </div>
+        <div class="form-row">
+          <label>Account ID <span style="font-weight:400;color:var(--muted);">(optional — helps us locate your account faster)</span></label>
+          <input type="text" class="form-input" id="contactId" placeholder="e.g. SS-XXXXXXXX"/>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">Send message</button>
+        <p style="font-size:.78rem;color:var(--muted);text-align:center;margin:12px 0 0;">By submitting, you agree to our <a href="legal/privacy.html" style="color:var(--muted);">Privacy Policy</a>. We never share your data.</p>
+      </div>
+
+      <div class="success-banner" id="successBanner">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+        <h3>Message sent!</h3>
+        <p>We've received your message and will reply to <strong id="successEmail"></strong> shortly.<br/>Your ticket reference: <strong id="ticketRef"></strong></p>
+      </div>
+    </div>
+    <div class="user-id-badge" id="userIdBadge" style="display:none;">ID: <span id="userIdText"></span></div>
+  </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+Auth.requireAuth();
+const u = Auth.getUser();
+if(u){
+  if(document.getElementById('contactName')) document.getElementById('contactName').value = u.name||'';
+  if(document.getElementById('contactEmail')) document.getElementById('contactEmail').value = u.email||'';
+  if(document.getElementById('contactId')) document.getElementById('contactId').value = u.id||'';
+  document.getElementById('userIdBadge').style.display='flex';
+  document.getElementById('userIdText').textContent=u.id;
+}
+
+function updateChar(el){
+  const len = el.value.length;
+  document.getElementById('charCount').textContent = len;
+  if(len > 2000) el.value = el.value.substring(0,2000);
+}
+
+function submitForm(){
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const cat = document.getElementById('contactCategory').value;
+  const subject = document.getElementById('contactSubject').value.trim();
+  const msg = document.getElementById('contactMessage').value.trim();
+
+  if(!name||!email||!cat||!subject||!msg){
+    alert('Please fill in all required fields.');return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    alert('Please enter a valid email address.');return;
+  }
+  if(msg.length < 20){
+    alert('Please provide more detail in your message (at least 20 characters).');return;
+  }
+
+  // Save ticket to localStorage
+  const ticket = {
+    id:'TK-'+Math.random().toString(36).substr(2,8).toUpperCase(),
+    name,email,cat,subject,msg,
+    createdAt: new Date().toISOString(),
+    status:'open'
+  };
+  const tickets = JSON.parse(localStorage.getItem('ss_tickets')||'[]');
+  tickets.push(ticket);
+  localStorage.setItem('ss_tickets',JSON.stringify(tickets));
+
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('successBanner').style.display='block';
+  document.getElementById('successEmail').textContent=email;
+  document.getElementById('ticketRef').textContent=ticket.id;
+}
+</script>
+</body>
+</html>

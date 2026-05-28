@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Reset Password — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<script src="js/alert.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Manrope',sans-serif;background:#fafafa;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.card{background:#fff;border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.08);width:100%;max-width:440px;padding:48px 44px;position:relative;}
+.card-logo{display:flex;align-items:center;gap:10px;margin-bottom:36px;}
+.logo-mark{width:34px;height:34px;background:#0d0d0d;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.logo-name{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;color:#0d0d0d;}
+/* Steps */
+.steps{display:flex;align-items:center;gap:0;margin-bottom:36px;}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.step-circle{width:32px;height:32px;border-radius:50%;border:2px solid #e8e8e8;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#bbb;background:#fff;transition:all .25s;position:relative;z-index:1;}
+.step-circle.active{border-color:#0d0d0d;background:#0d0d0d;color:#fff;}
+.step-circle.done{border-color:#16a34a;background:#16a34a;color:#fff;}
+.step-label{font-size:.68rem;color:#bbb;font-weight:600;white-space:nowrap;}
+.step-label.active{color:#0d0d0d;}
+.step-line{flex:1;height:2px;background:#e8e8e8;margin-bottom:20px;}
+.step-line.done{background:#16a34a;}
+/* Views */
+.view{display:none;}
+.view.active{display:block;}
+.view-icon{font-size:3rem;text-align:center;margin-bottom:16px;}
+.view-title{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:700;color:#0d0d0d;margin-bottom:8px;}
+.view-sub{font-size:.87rem;color:#767676;line-height:1.65;margin-bottom:24px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:.75rem;font-weight:700;color:#0d0d0d;margin-bottom:6px;letter-spacing:.03em;}
+.field-input{width:100%;padding:10px 14px;border:1.5px solid #e8e8e8;border-radius:9px;font-family:'Manrope',sans-serif;font-size:.88rem;color:#0d0d0d;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;}
+.field-input:focus{border-color:#0d0d0d;box-shadow:0 0 0 3px rgba(13,13,13,.06);}
+.pw-wrap{position:relative;}
+.pw-wrap .field-input{padding-right:44px;}
+.pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#bbb;padding:4px;display:flex;}
+.strength-segs{display:flex;gap:4px;margin-top:6px;}
+.strength-seg{flex:1;height:3px;border-radius:100px;background:#e8e8e8;transition:background .2s;}
+.strength-hint{font-size:.72rem;margin-top:5px;color:#bbb;}
+.form-error{background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;font-size:.83rem;color:#dc2626;margin-bottom:16px;display:none;}
+.btn-primary{width:100%;padding:13px;background:#0d0d0d;color:#fff;border:none;border-radius:10px;font-family:'Manrope',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .15s;}
+.btn-primary:hover{background:#222;}
+.btn-primary:disabled{background:#ccc;cursor:not-allowed;}
+.btn-outline{width:100%;padding:12px;background:#fff;color:#0d0d0d;border:1.5px solid #e8e8e8;border-radius:10px;font-family:'Manrope',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:border-color .15s;margin-top:10px;text-align:center;display:block;text-decoration:none;}
+.btn-outline:hover{border-color:#0d0d0d;}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:#767676;text-decoration:none;margin-top:20px;}
+.back-link:hover{color:#0d0d0d;}
+.resend{font-size:.8rem;color:#767676;text-align:center;margin-top:14px;}
+.resend a{color:#0d0d0d;font-weight:600;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-logo">
+    <div class="logo-mark">
+      <svg width="22" height="22" viewBox="0 0 44 44" fill="none"><path d="M36 8H16C11 8 8 11 8 16C8 21 11 24 16 24H30C35 24 38 27 38 32C38 37 35 40 30 40H10" stroke="white" stroke-width="5" stroke-linecap="square"/></svg>
+    </div>
+    <span class="logo-name">SmartSolve</span>
+  </div>
+
+  <!-- Steps indicator -->
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-circle active" id="sc1">1</div>
+      <div class="step-label active" id="sl1">Email</div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-item">
+      <div class="step-circle" id="sc2">2</div>
+      <div class="step-label" id="sl2">Verify</div>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-item">
+      <div class="step-circle" id="sc3">3</div>
+      <div class="step-label" id="sl3">New password</div>
+    </div>
+  </div>
+
+  <div class="form-error" id="formError"></div>
+
+  <!-- View 1: Enter email -->
+  <div class="view active" id="view1">
+    <div class="view-title">Reset your password</div>
+    <div class="view-sub">Enter the email address linked to your SmartSolve account and we'll send a reset link.</div>
+    <div class="field">
+      <label>Email address</label>
+      <input class="field-input" type="email" id="resetEmail" placeholder="Enter your email" autocomplete="email"/>
+    </div>
+    <button class="btn-primary" onclick="sendReset()">Send reset link</button>
+    <a href="login.html" class="back-link">← Back to login</a>
+  </div>
+
+  <!-- View 2: Check inbox -->
+  <div class="view" id="view2">
+    <div class="view-icon">📬</div>
+    <div class="view-title">Check your inbox</div>
+    <div class="view-sub">We've sent a reset link to <strong id="sentToEmail"></strong>.<br/>Click the link in the email — it expires in 30 minutes.</div>
+    <button class="btn-primary" onclick="openResetLink()">Open reset link (demo)</button>
+    <div class="resend">Didn't get it? <a onclick="resend()">Resend email</a></div>
+    <a href="login.html" class="back-link">← Back to login</a>
+  </div>
+
+  <!-- View 3: New password -->
+  <div class="view" id="view3">
+    <div class="view-title">Create new password</div>
+    <div class="view-sub">Your new password must be at least 8 characters.</div>
+    <div class="field">
+      <label>New password</label>
+      <div class="pw-wrap">
+        <input class="field-input" type="password" id="newPass" placeholder="New password" oninput="strengthCheck(this.value)" autocomplete="new-password"/>
+        <button class="pw-toggle" onclick="togglePw('newPass',this)" tabindex="-1" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="strength-segs"><div class="strength-seg" id="seg1"></div><div class="strength-seg" id="seg2"></div><div class="strength-seg" id="seg3"></div><div class="strength-seg" id="seg4"></div></div>
+      <div class="strength-hint" id="sHint"></div>
+    </div>
+    <div class="field">
+      <label>Confirm new password</label>
+      <div class="pw-wrap">
+        <input class="field-input" type="password" id="confPass" placeholder="Repeat password" autocomplete="new-password"/>
+        <button class="pw-toggle" onclick="togglePw('confPass',this)" tabindex="-1" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="savePass()">Update password</button>
+  </div>
+
+  <!-- View 4: Done -->
+  <div class="view" id="view4">
+    <div class="view-icon">✅</div>
+    <div class="view-title">Password updated</div>
+    <div class="view-sub">Your password has been reset successfully. You can now log in with your new credentials.</div>
+    <a href="login.html" class="btn-primary" style="display:block;text-align:center;text-decoration:none;margin-top:8px;">Go to login</a>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+let resetEmailVal = '';
+
+function goToView(n){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view'+n).classList.add('active');
+  // Update steps
+  [1,2,3].forEach(i => {
+    const c = document.getElementById('sc'+i);
+    const l = document.getElementById('sl'+i);
+    const ln = document.getElementById('line'+i);
+    c.className = 'step-circle' + (i < n ? ' done' : i === n ? ' active' : '');
+    l.className = 'step-label' + (i === n ? ' active' : '');
+    if(ln) ln.className = 'step-line' + (i < n ? ' done' : '');
+    if(i < n) c.textContent = '✓'; else c.textContent = i;
+  });
+  document.getElementById('formError').style.display = 'none';
+}
+
+function sendReset(){
+  const email = document.getElementById('resetEmail').value.trim();
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showErr('Please enter a valid email address.'); return;
+  }
+  resetEmailVal = email;
+  document.getElementById('sentToEmail').textContent = email;
+  goToView(2);
+}
+
+function openResetLink(){ goToView(3); }
+
+function resend(){ alert('Reset link resent to ' + resetEmailVal); }
+
+function savePass(){
+  const p1 = document.getElementById('newPass').value;
+  const p2 = document.getElementById('confPass').value;
+  if(p1.length < 8){ showErr('Password must be at least 8 characters.'); return; }
+  if(p1 !== p2){ showErr('Passwords do not match.'); return; }
+
+  // Update in local users store
+  const users = Auth.getUsers();
+  const idx = users.findIndex(u => u.email.toLowerCase() === resetEmailVal.toLowerCase());
+  if(idx >= 0){ users[idx].password = p1; Auth.saveUsers(users); }
+
+  goToView(4);
+}
+
+function strengthCheck(v){
+  let s = 0;
+  if(v.length >= 8) s++; if(v.length >= 12) s++;
+  if(/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+  if(/[0-9]/.test(v)) s++; if(/[^A-Za-z0-9]/.test(v)) s++;
+  s = Math.min(s, 4);
+  const cols = ['#dc2626','#f59e0b','#3b82f6','#16a34a'];
+  const labs = ['Weak','Fair','Good','Strong'];
+  for(let i=1;i<=4;i++){
+    document.getElementById('seg'+i).style.background = i<=s ? cols[s-1] : '';
+  }
+  document.getElementById('sHint').textContent = v ? labs[s-1]||'' : '';
+}
+
+function togglePw(id,btn){
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function showErr(msg){
+  const el = document.getElementById('formError');
+  el.textContent = msg; el.style.display = 'block';
+}
+</script>
+</body>
+</html>

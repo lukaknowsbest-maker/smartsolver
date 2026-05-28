@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Log in — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<script src="js/alert.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Manrope',sans-serif;background:#fafafa;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.page{display:flex;width:100%;max-width:960px;min-height:540px;border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.10);}
+.form-panel{flex:1;background:#fff;padding:52px 56px;display:flex;flex-direction:column;justify-content:center;}
+.panel-logo{display:flex;align-items:center;gap:10px;margin-bottom:40px;}
+.logo-mark{width:34px;height:34px;background:#0d0d0d;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-name{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;color:#0d0d0d;}
+.panel-title{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:700;color:#0d0d0d;margin-bottom:6px;}
+.panel-sub{font-size:.85rem;color:#767676;margin-bottom:28px;}
+.panel-sub a{color:#0d0d0d;font-weight:600;text-decoration:none;}
+.panel-sub a:hover{text-decoration:underline;}
+.btn-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;border:1.5px solid #e0e0e0;border-radius:10px;background:#fff;font-family:'Manrope',sans-serif;font-size:.88rem;font-weight:600;color:#0d0d0d;cursor:pointer;transition:border-color .15s,box-shadow .15s;margin-bottom:20px;}
+.btn-google:hover{border-color:#aaa;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.btn-google img{width:18px;height:18px;}
+.divider{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#ebebeb;}
+.divider span{font-size:.75rem;color:#aaa;font-weight:600;letter-spacing:.04em;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:.75rem;font-weight:700;color:#0d0d0d;margin-bottom:6px;letter-spacing:.03em;}
+.field-input{width:100%;padding:10px 14px;border:1.5px solid #e8e8e8;border-radius:9px;font-family:'Manrope',sans-serif;font-size:.88rem;color:#0d0d0d;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;}
+.field-input:focus{border-color:#0d0d0d;box-shadow:0 0 0 3px rgba(13,13,13,.06);}
+.pw-wrap{position:relative;}
+.pw-wrap .field-input{padding-right:44px;}
+.pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#bbb;padding:4px;display:flex;}
+.pw-toggle:hover{color:#0d0d0d;}
+.forgot{display:block;font-size:.78rem;color:#767676;text-align:right;margin-top:6px;text-decoration:none;}
+.forgot:hover{color:#0d0d0d;}
+.form-error{background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;font-size:.83rem;color:#dc2626;margin-bottom:16px;display:none;}
+.btn-submit{width:100%;padding:13px;background:#0d0d0d;color:#fff;border:none;border-radius:10px;font-family:'Manrope',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .15s;margin-top:8px;}
+.btn-submit:hover{background:#222;}
+.btn-submit:disabled{background:#ccc;cursor:not-allowed;}
+.ssl-row{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:.75rem;color:#aaa;}
+.ssl-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;flex-shrink:0;}
+.aside-panel{width:400px;background:#0d0d0d;color:#fff;padding:52px 48px;display:flex;flex-direction:column;justify-content:center;}
+.aside-headline{font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:700;line-height:1.2;margin-bottom:16px;}
+.aside-body{font-size:.88rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:36px;}
+.aside-features{display:flex;flex-direction:column;gap:14px;}
+.aside-feat{display:flex;align-items:flex-start;gap:12px;font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.5;}
+.aside-feat-icon{width:28px;height:28px;background:rgba(255,255,255,.08);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem;}
+@media(max-width:720px){.page{flex-direction:column;border-radius:16px;}.aside-panel{width:100%;padding:32px 28px;}.aside-headline{font-size:1.5rem;}.form-panel{padding:36px 28px;}}
+</style>
+<script>
+// Auto-redirect if already logged in
+(function(){
+  try {
+    const u = JSON.parse(localStorage.getItem('ss_user'));
+    if (u && !u.locked) {
+      const next = new URLSearchParams(window.location.search).get('next');
+      if (u.role === 'admin' || u.role === 'staff') { window.location.replace('staff.html'); }
+      else { window.location.replace(next || 'dashboard.html'); }
+    } else if (u && u.locked) {
+      localStorage.removeItem('ss_user');
+      window.location.replace('locked.html');
+    }
+  } catch(e){}
+})();
+</script>
+</head>
+<body>
+<div class="page">
+  <div class="form-panel">
+    <div class="panel-logo">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 44 44" fill="none"><path d="M36 8H16C11 8 8 11 8 16C8 21 11 24 16 24H30C35 24 38 27 38 32C38 37 35 40 30 40H10" stroke="white" stroke-width="5" stroke-linecap="square"/></svg>
+      </div>
+      <span class="logo-name">SmartSolve</span>
+    </div>
+
+    <div class="panel-title">Welcome back</div>
+    <div class="panel-sub">No account? <a href="register.html">Sign up free</a></div>
+
+    <button class="btn-google google-oauth-btn">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""/>
+      Continue with Google
+    </button>
+
+    <div class="divider"><span>OR</span></div>
+
+    <div class="form-error" id="formError"></div>
+
+    <div class="field">
+      <label>Email address</label>
+      <input class="field-input" type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email"/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <div class="pw-wrap">
+        <input class="field-input" type="password" id="loginPass" placeholder="Enter your password" autocomplete="current-password"/>
+        <button class="pw-toggle" type="button" onclick="togglePw('loginPass',this)" tabindex="-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <a class="forgot" href="reset.html">Forgot password?</a>
+    </div>
+
+    <button class="btn-submit" id="loginBtn" onclick="doLogin()">Log in</button>
+
+    <div class="ssl-row">
+      <div class="ssl-dot"></div>
+      256-bit SSL encrypted · Payments by Stripe
+    </div>
+  </div>
+
+  <div class="aside-panel">
+    <div class="aside-headline">Homework<br/>handled.</div>
+    <div class="aside-body">SmartSolve automates your Sparx, Seneca, Bedrock and more — so you can focus on what actually matters.</div>
+    <div class="aside-features">
+      <div class="aside-feat"><div class="aside-feat-icon">⚡</div><div>8 platforms — Sparx, Seneca, Bedrock, Dr Frost and more</div></div>
+      <div class="aside-feat"><div class="aside-feat-icon">🔒</div><div>AES-256 encrypted credential storage</div></div>
+      <div class="aside-feat"><div class="aside-feat-icon">🕐</div><div>Human-like timing — detection-safe by design</div></div>
+      <div class="aside-feat"><div class="aside-feat-icon">📸</div><div>AI Image Solver — photo any question for an instant answer</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+function togglePw(id, btn){
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  const btn   = document.getElementById('loginBtn');
+  hideError();
+
+  if(!email || !pass){ showError('Please enter your email and password.'); return; }
+
+  btn.disabled = true; btn.textContent = 'Logging in...';
+
+  setTimeout(() => {
+    const result = Auth.login(email, pass);
+    if(result.ok){
+      const next = new URLSearchParams(window.location.search).get('next');
+      if(result.user.role === 'admin' || result.user.role === 'staff'){
+        window.location.href = 'staff.html';
+      } else {
+        window.location.href = next || 'dashboard.html';
+      }
+    } else if(result.locked) {
+      window.location.href = 'locked.html';
+    } else {
+      showError(result.error);
+      btn.disabled = false; btn.textContent = 'Log in';
+    }
+  }, 500);
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

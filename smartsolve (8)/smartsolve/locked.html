@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Account Locked — SmartSolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Manrope',sans-serif;background:#fafafa;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.card{background:#fff;border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.08);width:100%;max-width:480px;padding:52px 44px;text-align:center;}
+.icon-wrap{width:72px;height:72px;background:#fef2f2;border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;}
+.title{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:700;color:#0d0d0d;margin-bottom:10px;}
+.body{font-size:.9rem;color:#767676;line-height:1.7;margin-bottom:28px;}
+.reason-box{background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:14px 18px;font-size:.85rem;color:#dc2626;margin-bottom:28px;text-align:left;display:none;}
+.reason-box strong{display:block;margin-bottom:4px;font-weight:700;}
+.btn-contact{display:block;width:100%;padding:14px;background:#0d0d0d;color:#fff;border:none;border-radius:12px;font-family:'Manrope',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:12px;}
+.btn-contact:hover{background:#222;}
+.btn-back{display:block;width:100%;padding:13px;background:#fff;color:#0d0d0d;border:1.5px solid #e8e8e8;border-radius:12px;font-family:'Manrope',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none;}
+.btn-back:hover{border-color:#0d0d0d;}
+.support-details{background:#f9f9f9;border-radius:10px;padding:14px 18px;font-size:.83rem;color:#555;margin-bottom:24px;text-align:left;}
+.support-details a{color:#0d0d0d;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon-wrap">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1" fill="#dc2626"/></svg>
+  </div>
+  <div class="title">Account Locked</div>
+  <div class="body">Your SmartSolve account has been locked by our team. This is usually due to unusual activity or a policy violation.</div>
+
+  <div class="reason-box" id="reasonBox">
+    <strong>Reason provided:</strong>
+    <span id="reasonText"></span>
+  </div>
+
+  <div class="support-details">
+    To appeal or get more information, email us at:<br/>
+    <a href="mailto:support@smartsolve.uk">support@smartsolve.uk</a><br/>
+    <span style="color:#999;font-size:.78rem;">Include your account ID and a description of why you think this was a mistake.</span>
+  </div>
+
+  <a href="contact.html" class="btn-contact">Contact Support</a>
+  <a href="login.html" class="btn-back" onclick="localStorage.removeItem('ss_user')">Back to login</a>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+// Show reason if stored
+const user = JSON.parse(localStorage.getItem('ss_user') || 'null');
+if (user && user.flagReason) {
+  document.getElementById('reasonBox').style.display = 'block';
+  document.getElementById('reasonText').textContent = user.flagReason;
+}
+</script>
+</body>
+</html>

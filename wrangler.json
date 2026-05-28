@@ -1,0 +1,16 @@
+{
+	"compatibility_date": "2025-10-08",
+	"main": "src/index.ts",
+	"name": "smartsolver",
+	"upload_source_maps": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_id": "8c6f7d0e-5b2a-4bfc-90a2-a3e0e50b7a44",
+			"database_name": "smartsolve"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
